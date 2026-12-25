@@ -1,0 +1,80 @@
+/* =========================================================
+   cafe.css — Mekong Coffee
+   Author: Sok Dara · Chapter 10 Lab
+   ========================================================= */
+
+/* ---------- 1. Variables (ពណ៌ និងពុម្ពអក្សរ) ---------- */
+:root {
+    --blue: #163edd;
+    --cream: #ffffff;
+    --accent: #955605;
+    --text: #3E2723;
+}
+
+/* ---------- 2. Base (ធាតុ HTML ទូទៅ) ---------- */
+body {
+    font-family: Khmer OS Siemreap, Khmer OS Battambang;
+    margin: 0;
+    border-radius: 0%;
+    line-height: 2;
+    background-color: var(--cream);
+    color: var(--text);
+    
+}
+
+h1, h2 {
+    color: var(--blue);
+}
+
+img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* ---------- 3. Layout (ផ្នែកធំៗនៃទំព័រ) ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    background-color: var(--blue);
+}
+
+header h1 {
+    margin: 0;
+    color: var(--cream);
+}
+
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+footer {
+    text-align: center;
+    color: var(--cream);
+    background-color: var(--blue);
+}
+
+/* ---------- 4. Components (ធាតុដែលប្រើឡើងវិញ) ---------- */
+nav a {
+    margin-left: 20px;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.price {
+    float: right;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 24px;
+    color: #FFFFFF;
+    background-color: var(--accent);
+    text-decoration: none;
+}

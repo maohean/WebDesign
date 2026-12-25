@@ -1,0 +1,34 @@
+/* css/box.css — Box Model */
+body { margin: 0; padding: 16px; font-family: Arial, sans-serif; color: #263238; }
+
+/* ផ្ទៃពណ៌លឿងស្រាល = ផ្នែក Margin (មើលឃើញពី .outer) */
+.outer { display: inline-block; background-color: #FFF8E1; border: 1px dashed #FFB300; }
+
+.box {
+    width: 240px;                 /* Content width */
+    height: 60px;                 /* Content height */
+    padding: 20px;                /* ចន្លោះខាងក្នុង (មានពណ៌ផ្ទៃ) */
+    border: 6px solid #1565C0;    /* ស៊ុម */
+    margin: 24px;                 /* ចន្លោះខាងក្រៅ (ថ្លា) */
+    background-color: #E3F2FD;
+    font-weight: bold;
+}
+
+/* Padding shorthand */
+.row { display: flex; gap: 12px; margin: 16px 0; align-items: flex-start; }
+.pad { margin: 0; font-size: 13px; background-color: #E8F5E9; border: 2px solid #2E7D32; }
+.p1 { padding: 20px; }                    /* គ្រប់ ៤ ខាង */
+.p2 { padding: 10px 30px; }               /* top/bottom  left/right */
+.p3 { padding: 5px 20px 30px; }           /* top  left/right  bottom */
+.p4 { padding: 5px 30px 15px 0; }         /* top right bottom left (តាមទ្រនិចនាឡិកា) */
+
+/* margin: auto ដាក់នៅកណ្តាលផ្តេក (ត្រូវមាន width) */
+.center {
+    width: 300px;
+    margin: 0 auto;
+    padding: 12px;
+    text-align: center;
+    color: #FFFFFF;
+    background-color: #6A1B9A;
+    border-radius: 8px;
+}

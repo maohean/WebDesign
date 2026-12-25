@@ -1,0 +1,26 @@
+/* css/combinators.css */
+body { font-family: Arial, sans-serif; padding: 16px; color: #37474F; }
+
+/* Descendant (ដកឃ្លា)៖ <p> ណាមួយក្នុង .post មិនថាជ្រៅប៉ុណ្ណា */
+.post p {
+    border-left: 4px solid #90A4AE;
+    padding-left: 10px;
+}
+
+/* Child (>)៖ តែ <p> ដែលជាកូនផ្ទាល់របស់ .post */
+.post > p {
+    background-color: #E8F5E9;
+}
+
+/* Adjacent sibling (+)៖ <p> ដែលនៅបន្ទាប់ពី <h2> ភ្លាម */
+h2 + p {
+    font-weight: bold;
+    color: #1B5E20;
+}
+
+/* Attribute selectors */
+a[href^="https"] { color: #6A1B9A; }            /* ចាប់ផ្តើមដោយ https */
+a[href$=".pdf"]  { color: #C62828; }            /* បញ្ចប់ដោយ .pdf */
+a[href^="mailto:"]::before { content: "✉ "; }   /* Email link */
+input[type="email"] { border: 2px solid #1565C0; }
+input[required] { background-color: #FFFDE7; }

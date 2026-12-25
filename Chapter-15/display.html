@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Display</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <h2>block — new line, full width</h2>
+    <div class="block">div 1</div>
+    <div class="block">div 2</div>
+
+    <h2>inline — same line, width/height ignored</h2>
+    <p>Text with <span class="inline">span 1</span> and <span class="inline">span 2</span> inside.</p>
+
+    <h2>inline-block — same line, width/height work</h2>
+    <p><span class="ib">box 1</span><span class="ib">box 2</span><span class="ib">box 3</span></p>
+
+    <h2>none — removed from the page</h2>
+    <p><span class="ib">A</span><span class="ib gone">B</span><span class="ib">C</span>
+       <small>(B has display: none)</small></p>
+</body>
+</html>

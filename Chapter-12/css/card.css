@@ -1,0 +1,134 @@
+/* =========================================================
+   card.css — Modern Product Card (Chapter 12 Lab)
+   ========================================================= */
+
+:root {
+    --primary: #E65100;
+    --primary-dark: #BF360C;
+    --text: #263238;
+    --muted: #78909C;
+}
+
+body {
+    margin: 0;
+    padding: 32px;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    /* Gradient ស្រាល ជាផ្ទៃខាងក្រោយទំព័រ */
+    background-image: linear-gradient(160deg, #FFF8E1, #E3F2FD);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* ---------- Card ---------- */
+.product-card {
+    width: 300px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    background-color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    transition: box-shadow 0.25s, transform 0.25s;
+}
+
+/* Hover៖ ស្រមោលធំជាងមុន និងលើកឡើង */
+.product-card:hover {
+    box-shadow: 0 18px 36px rgba(230, 81, 0, 0.25);
+    transform: translateY(-4px);
+}
+
+/* ---------- Image ---------- */
+.product-image {
+    position: relative;
+    height: 200px;
+    background-color: #FFF3E0;
+    background-image: url("../images/backpack.svg");
+    background-size: cover;
+    background-position: center;
+}
+
+.badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: #C62828;
+}
+
+.wish {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    color: #E91E63;
+    background-color: rgba(255, 255, 255, 0.85);   /* ស ថ្លា 85% */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+
+/* ---------- Body ---------- */
+.product-body {
+    padding: 16px 20px 20px;
+    border-top: 4px solid var(--primary);
+}
+
+.category {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.title {
+    margin: 6px 0;
+    font-size: 20px;
+}
+
+.rating {
+    margin: 0;
+    color: #FFB300;
+}
+
+.rating span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.price {
+    margin: 10px 0 14px;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.price del {
+    font-size: 15px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+/* ប៊ូតុង Gradient + ស្រមោលពណ៌ */
+.buy {
+    display: block;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    color: #FFFFFF;
+    background-image: linear-gradient(90deg, var(--primary), #FF8F00);
+    box-shadow: 0 6px 14px rgba(230, 81, 0, 0.35);
+}
+
+.buy:hover {
+    background-image: linear-gradient(90deg, var(--primary-dark), var(--primary));
+}

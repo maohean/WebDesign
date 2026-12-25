@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specificity</title>
+    <link rel="stylesheet" href="css/specificity.css">
+</head>
+<body>
+    <!-- Element តែមួយ ត្រូវ Rule ៤ ជ្រើស -->
+    <div class="card">
+        <p id="intro" class="text">Which color am I?</p>
+    </div>
+
+    <!-- Rule ស្មើគ្នា៖ Rule ក្រោយឈ្នះ -->
+    <p class="a b">Same specificity: the later rule wins.</p>
+
+    <!-- Specificity ខ្ពស់ពេក ពិបាក Override -->
+    <nav id="main-nav"><a href="#">Hard to override</a></nav>
+    <a class="link-blue" href="#">.link-blue works here…</a>
+</body>
+</html>

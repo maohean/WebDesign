@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Card Component</title>
+    <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+    <h1 class="page-title">Made in Cambodia</h1>
+
+    <div class="product-list">
+        <!-- Component៖ .product (Block) និង .product__* (Elements) -->
+        <article class="product">
+            <img class="product__image" src="images/backpack.svg" alt="Orange canvas backpack">
+            <div class="product__body">
+                <h2 class="product__title">Canvas Backpack</h2>
+                <p class="product__text">Strong cotton canvas, two pockets.</p>
+                <p class="product__price">$24.00</p>
+                <a class="product__button" href="#">Add to cart</a>
+            </div>
+        </article>
+
+        <article class="product">
+            <img class="product__image" src="images/scarf.svg" alt="Red and white krama scarf">
+            <div class="product__body">
+                <h2 class="product__title">Krama Scarf</h2>
+                <p class="product__text">Hand-woven in Takeo province. Soft cotton, useful
+                   as a scarf, a towel or a bag.</p>
+                <p class="product__price">$8.50</p>
+                <a class="product__button" href="#">Add to cart</a>
+            </div>
+        </article>
+
+        <article class="product product--featured">
+            <img class="product__image" src="images/coffee.svg" alt="Bag of Mondulkiri coffee">
+            <div class="product__body">
+                <h2 class="product__title">Mondulkiri Coffee</h2>
+                <p class="product__text">250 g, medium roast.</p>
+                <p class="product__price">$6.00</p>
+                <a class="product__button" href="#">Add to cart</a>
+            </div>
+        </article>
+    </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* css/cascade.css */
+body { font-family: Arial, sans-serif; padding: 20px; }
+.box, .note { padding: 16px; margin-bottom: 12px; border-radius: 8px; color: #FFFFFF; font-weight: bold; }
+
+.box { background-color: #C62828; }   /* External: ក្រហម */
+
+.note { background-color: #6A1B9A; }  /* ស្វាយ… */
+.note { background-color: #EF6C00; }  /* …ប៉ុន្តែ Rule ក្រោយ (ទឹកក្រូច) ឈ្នះ */

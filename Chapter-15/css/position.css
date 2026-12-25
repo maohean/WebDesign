@@ -1,0 +1,60 @@
+/* css/position.css */
+body { margin: 0; padding: 16px; font-family: Arial, sans-serif; color: #263238; display: flex; gap: 20px; align-items: flex-start; }
+.box { width: 200px; padding: 10px; margin-bottom: 8px; color: #FFFFFF; font-weight: bold; border-radius: 6px; }
+
+/* static៖ លំនាំដើម ; top/left មិនដំណើរការ */
+.static { position: static; background-color: #78909C; }
+
+/* relative៖ ផ្លាស់ទីពីទីតាំងដើម ; កន្លែងដើមនៅតែទុក */
+.relative {
+    position: relative;
+    top: 20px;
+    left: 40px;
+    background-color: #1565C0;
+    opacity: 0.9;
+}
+
+/* Parent relative = ចំណុចយោងសម្រាប់កូន absolute */
+.parent {
+    position: relative;
+    width: 300px;
+    height: 170px;
+    padding: 50px 12px 0;
+    border: 2px dashed #6A1B9A;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #6A1B9A;
+    box-sizing: border-box;
+}
+
+/* absolute៖ ចេញពីលំហូរ ; គិតពី Ancestor ដែលមាន position */
+.abs { position: absolute; padding: 4px 8px; font-size: 12px; color: #FFFFFF; background-color: #6A1B9A; border-radius: 4px; }
+.tl { top: 0; left: 0; }
+.br { bottom: 10px; right: 10px; }
+.center { top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #E65100; }
+
+/* sticky៖ ធម្មតា រហូតដល់ Scroll ដល់ top: 0 រួចនៅជាប់ */
+.scroller { width: 280px; height: 170px; overflow: auto; border: 2px solid #00897B; border-radius: 8px; }
+.scroller p { margin: 0; padding: 8px 12px 40px; font-size: 14px; }
+.sticky {
+    position: sticky;
+    top: 0;
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #FFFFFF;
+    background-color: #00897B;
+}
+
+/* fixed៖ គិតពីអេក្រង់ (Viewport) */
+.fixed {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    color: #FFFFFF;
+    background-color: #C62828;
+    text-decoration: none;
+    font-weight: bold;
+}

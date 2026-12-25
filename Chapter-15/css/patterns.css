@@ -1,0 +1,72 @@
+/* css/patterns.css — Practical Positioning Patterns */
+body { margin: 0; padding: 20px; font-family: Arial, sans-serif; display: flex; gap: 20px; color: #263238; align-items: flex-start; }
+.pattern { width: 200px; height: 190px; padding: 16px; border: 1px solid #CFD8DC; border-radius: 12px; text-align: center; }
+.pattern > p { margin: 10px 0 0; font-weight: bold; color: #78909C; }
+
+/* ១. Badge៖ parent relative + child absolute នៅជ្រុង */
+.cart { position: relative; display: inline-block; margin-top: 30px; font-size: 48px; text-decoration: none; }
+.badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 24px;
+    color: #FFFFFF;
+    background-color: #C62828;
+    box-sizing: border-box;
+}
+
+/* ២. Caption លើរូបភាព */
+.photo { position: relative; margin: 0; }
+.photo img { display: block; width: 100%; border-radius: 8px; }
+.photo figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 6px;
+    color: #FFFFFF;
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 0 0 8px 8px;
+}
+
+/* ៣. Tooltip៖ លាក់ រួចបង្ហាញពេល hover/focus */
+.tip { position: relative; margin-top: 70px; padding: 8px 16px; border: none; border-radius: 6px; background-color: #1565C0; color: #FFFFFF; }
+.tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);    /* នៅលើប៊ូតុង */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    background-color: #263238;
+    visibility: hidden;
+}
+.tip:hover .tooltip,
+.tip:focus .tooltip,
+.tip.show .tooltip { visibility: visible; }
+
+/* ៤. Modal៖ overlay ពេញ parent + modal នៅកណ្តាល */
+.modal-demo { position: relative; overflow: hidden; }
+.overlay { position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.45); }
+.modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 150px;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+}
+.modal h3 { margin: 0 0 4px; font-size: 16px; }
+.modal p { margin: 0; font-size: 12px; }
+.close { position: absolute; top: 4px; right: 6px; border: none; background: none; font-size: 18px; cursor: pointer; }
+.modal-demo > .label { position: absolute; left: 0; right: 0; bottom: 8px; color: #FFFFFF; }   /* (0,2,0) ឈ្នះ .pattern > p */

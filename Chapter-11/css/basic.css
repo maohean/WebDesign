@@ -1,0 +1,37 @@
+/* css/basic.css — Selectors មូលដ្ឋាន */
+
+/* ១. Universal selector៖ ជ្រើសគ្រប់ Element */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ២. Element selector៖ ជ្រើស <p> ទាំងអស់ */
+p {
+    padding: 10px 14px;
+    color: #37474F;
+}
+
+/* ៣. Class selector៖ ជ្រើស Element ដែលមាន class="note" */
+.note {
+    background-color: #E3F2FD;
+    border-left: 5px solid #1565C0;
+}
+
+/* Element ដែលមាន Class ទាំងពីរ (note និង warning) */
+.note.warning {
+    background-color: #FFF3E0;
+    border-left-color: #EF6C00;
+}
+
+/* ៤. ID selector៖ Element តែមួយគត់ក្នុងទំព័រ */
+#page-title {
+    color: #0D47A1;
+    border-bottom: 3px solid #FFB300;
+}
+
+/* ៥. Group selector៖ Rule តែមួយ សម្រាប់ Selectors ច្រើន */
+h2, h3 {
+    color: #00897B;
+    margin: 8px 0;
+}

@@ -1,0 +1,31 @@
+/* css/sizing.css — box-sizing, width, height */
+body { margin: 0; padding: 16px; font-family: Arial, sans-serif; color: #263238; }
+
+.ruler { width: 300px; border-bottom: 3px solid #C62828; color: #C62828; font-weight: bold; font-size: 13px; text-align: center; margin-bottom: 8px; }
+
+.card {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* លំនាំដើម៖ width = content តែប៉ុណ្ណោះ */
+.content-box {
+    box-sizing: content-box;   /* 300 + 20×2 + 5×2 = 350px */
+    border-color: #E65100;
+    background-color: #FFF3E0;
+}
+
+/* width = content + padding + border */
+.border-box {
+    box-sizing: border-box;    /* 300px ពិតប្រាកដ */
+    border-color: #2E7D32;
+    background-color: #E8F5E9;
+}
+
+/* min / max និង overflow */
+.limits { display: flex; gap: 12px; margin-top: 16px; }
+.max { width: 100%; max-width: 360px; padding: 12px; background-color: #E3F2FD; border-radius: 8px; }
+.scroll { width: 260px; height: 70px; padding: 8px 12px; overflow: auto; border: 2px solid #6A1B9A; border-radius: 8px; font-size: 14px; }

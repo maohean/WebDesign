@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Rule Wins?</title>
+    <link rel="stylesheet" href="css/cascade.css">
+    <style>
+        /* Internal៖ មកក្រោយ External ដូច្នេះឈ្នះ External */
+        .box { background-color: #1565C0; }
+    </style>
+</head>
+<body>
+    <!-- Box ទី១៖ External (ក្រហម) + Internal (ខៀវ) → ខៀវ -->
+    <div class="box">Box A — external red, internal blue</div>
+
+    <!-- Box ទី២៖ Inline (បៃតង) ឈ្នះទាំងអស់ -->
+    <div class="box" style="background-color: #2E7D32;">Box B — inline green wins</div>
+
+    <!-- Box ទី៣៖ ក្នុង File តែមួយ Rule ក្រោយឈ្នះ (cascade.css) -->
+    <div class="note">Box C — the later rule in the same file wins</div>
+</body>
+</html>

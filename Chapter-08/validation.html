@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labels and Validation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* បង្ហាញស៊ុមក្រហមពេលតម្លៃមិនត្រឹមត្រូវ */
+        input:invalid:not(:placeholder-shown) { border-color: #C62828; }
+        input:valid:not(:placeholder-shown) { border-color: #2E7D32; }
+        .hint { font-size: 13px; color: #78909C; margin: 2px 0 0; }
+    </style>
+</head>
+<body>
+    <h1>Labels and Validation</h1>
+    <form action="result.html" method="get">
+        <!-- required៖ ត្រូវតែបំពេញ -->
+        <label for="name">Full name *</label>
+        <input type="text" id="name" name="name"
+               placeholder="e.g. Sok Dara" required>
+
+        <!-- required + type="email" -->
+        <label for="mail">Email *</label>
+        <input type="email" id="mail" name="mail"
+               placeholder="name@example.com" required>
+
+        <!-- pattern៖ លេខទូរស័ព្ទ ៩ ឬ ១០ ខ្ទង់ ចាប់ផ្តើមដោយ 0 -->
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="012345678" pattern="0[0-9]{8,9}"
+               aria-describedby="phone-hint">
+        <p class="hint" id="phone-hint">9–10 digits, starts with 0</p>
+
+        <!-- minlength / maxlength -->
+        <label for="pw">Password *</label>
+        <input type="password" id="pw" name="pw"
+               minlength="8" maxlength="20" required>
+
+        <!-- readonly៖ បង្ហាញ ប៉ុន្តែមិនអាចកែ -->
+        <label for="year">Academic year</label>
+        <input type="text" id="year" name="year" value="2026" readonly>
+
+        <button type="submit">Check</button>
+    </form>
+</body>
+</html>

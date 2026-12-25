@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margin Collapse</title>
+    <link rel="stylesheet" href="css/collapse.css">
+</head>
+<body>
+    <div class="col">
+        <!-- ១. Siblings៖ margin-bottom 30 + margin-top 20 = 30 (មិនមែន 50) -->
+        <div class="a">margin-bottom: 30px</div>
+        <div class="b">margin-top: 20px</div>
+        <p class="note">Gap = 30px, not 50px. The bigger margin wins.</p>
+    </div>
+
+    <div class="col">
+        <!-- ២. Parent និង Child៖ margin របស់កូនរត់ចេញក្រៅមេ -->
+        <div class="parent">
+            <h3 class="child">child margin-top: 30px</h3>
+        </div>
+        <!-- ដំណោះស្រាយ៖ padding ឬ display: flow-root -->
+        <div class="parent fixed">
+            <h3 class="child">fixed with padding-top</h3>
+        </div>
+    </div>
+</body>
+</html>

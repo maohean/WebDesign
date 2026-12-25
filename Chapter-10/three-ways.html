@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Ways to Add CSS</title>
+
+    <!-- ៣. External CSS៖ File ដាច់ដោយឡែក (ល្អបំផុត) -->
+    <link rel="stylesheet" href="css/external.css">
+
+    <!-- ២. Internal CSS៖ ក្នុង <style> នៅ <head> -->
+    <style>
+        .internal {
+            background-color: #E3F2FD;
+            border-left: 6px solid #1565C0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Three ways to add CSS</h1>
+
+    <!-- ១. Inline CSS៖ Attribute style លើ Element តែមួយ -->
+    <p style="background-color: #FFEBEE; border-left: 6px solid #C62828;">
+        1. Inline CSS — style attribute on one element.
+    </p>
+
+    <p class="internal">2. Internal CSS — a &lt;style&gt; block in the &lt;head&gt;.</p>
+
+    <p class="external">3. External CSS — a separate .css file linked with &lt;link&gt;.</p>
+</body>
+</html>

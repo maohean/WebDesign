@@ -1,0 +1,30 @@
+/* css/style.css៖ រចនាប័ទ្មរួមសម្រាប់ Forms Demo */
+body {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #263238;
+}
+h1 { color: #0D47A1; }
+h2 { color: #00897B; }
+/* Label នីមួយៗនៅលើបន្ទាត់ផ្ទាល់ខ្លួន */
+label { display: block; font-weight: bold; margin-top: 12px; }
+input, select, textarea {
+    font-size: 15px;
+    padding: 6px 8px;
+    border: 1px solid #90A4AE;
+    border-radius: 6px;
+}
+button {
+    margin-top: 16px;
+    padding: 8px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #1565C0;
+    color: #fff9f9;
+    cursor: pointer;
+}
+button[type="reset"] { background: #20282d; }

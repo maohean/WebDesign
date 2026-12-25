@@ -1,0 +1,53 @@
+/* css/register.css៖ Student Registration Form */
+body {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #263238;
+    background: #F5F9FF;
+}
+h1 { color: #0D47A1; margin-bottom: 0; }
+.note { color: #78909C; font-size: 14px; }
+/* ក្រុមវាល */
+fieldset {
+    border: 1px solid #BBDEFB;
+    border-radius: 10px;
+    background: #FFFFFF;
+    margin-bottom: 16px;
+    padding: 8px 18px 16px;
+}
+legend {
+    font-weight: bold;
+    color: #FFFFFF;
+    background: #0D47A1;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+.row { margin-top: 12px; }
+label, .label { display: block; font-weight: bold; margin-bottom: 4px; }
+label.inline { display: inline; font-weight: normal; margin-right: 12px; }
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="date"], select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    font-size: 15px;
+    border: 1px solid #90A4AE;
+    border-radius: 6px;
+}
+/* Focus State ច្បាស់ សម្រាប់អ្នកប្រើ Keyboard */
+input:focus, select:focus, textarea:focus {
+    outline: 3px solid #FFB300;
+    border-color: #0D47A1;
+}
+button {
+    padding: 10px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #0D47A1;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+button.secondary { background: #B0BEC5; color: #263238; }

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ពាក្យសុំចុះឈ្មោះចូលរៀន - Student Admission Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="form-section" class="card form-card">
+        <div class="card-header">
+            <img src="images/IMG_0314 (2).JPG" alt="Form Icon" width="48" height="68">
+            <div>
+                <h3>ពាក្យសុំចុះឈ្មោះចូលរៀន (Student Admission Form)</h3>
+                <p class="card-subtitle">សូមបំពេញព័ត៌មានខាងក្រោមឱ្យបានត្រឹមត្រូវ និងគ្រប់ជ្រុងជ្រោយ</p>
+            </div>
+        </div>
+
+        <form id="admissionForm" action="#" method="POST" novalidate>
+            
+            <!-- ផ្នែកទី ១៖ ព័ត៌មានផ្ទាល់ខ្លួន -->
+            <fieldset class="form-group-fieldset">
+                <legend>១. ព័ត៌មានផ្ទាល់ខ្លួន (Personal Information)</legend>
+
+                <!-- គោត្តនាម និងនាម -->
+                <div class="form-control">
+                    <label for="fullName">គោត្តនាម និងនាម (Full Name) <span class="required-star">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="ឧ. ឆាម ធឿប (Chham Thoeurb)" required minlength="3" maxlength="60" autocomplete="name">
+                    <span class="error-msg" id="nameError">សូមបញ្ចូលឈ្មោះយ៉ាងតិច ៣ អក្សរ។</span>
+                </div>
+
+                <!-- អាសយដ្ឋានអ៊ីមែល -->
+                <div class="form-control">
+                    <label for="email">អាសយដ្ឋានអ៊ីមែល (Email Address) <span class="required-star">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="example@student.edu.kh" required autocomplete="email">
+                    <span class="error-msg" id="emailError">សូមបញ្ចូលអ៊ីមែលឱ្យបានត្រឹមត្រូវតាមទម្រង់ (ឧ. name@domain.com)។</span>
+                </div>
+
+                <!-- ពាក្យសម្ងាត់ -->
+                <div class="form-control">
+                    <label for="password">ពាក្យសម្ងាត់គណនី (Portal Password) <span class="required-star">*</span></label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="យ៉ាងតិច ៨ តួអក្សរ" required minlength="8" autocomplete="new-password">
+                        <button type="button" id="togglePasswordBtn" class="btn-toggle-pw" title="បង្ហាញ/លាក់ពាក្យសម្ងាត់" aria-label="បង្ហាញ ឬលាក់ពាក្យសម្ងាត់">👁</button>
+                    </div>
+                    <span class="helper-text">ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ តួអក្សរ។</span>
+                    <span class="error-msg" id="passwordError">ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ តួអក្សរ។</span>
+                </div>
+
+                <!-- ថ្ងៃខែឆ្នាំកំណើត និង ភេទ -->
+                <div class="form-row-2">
+                    <div class="form-control">
+                        <label for="dob">ថ្ងៃខែឆ្នាំកំណើត (Date of Birth) <span class="required-star">*</span></label>
+                        <input type="date" id="dob" name="dob" min="1980-01-01" max="2010-12-31" required>
+                        <span class="error-msg" id="dobError">សូមជ្រើសរើសថ្ងៃខែឆ្នាំកំណើតត្រឹមត្រូវ។</span>
+                    </div>
+
+                    <div class="form-control">
+                        <span id="genderLabel" class="group-label">ភេទ (Gender) <span class="required-star">*</span></span>
+                        <div class="radio-group" role="radiogroup" aria-labelledby="genderLabel">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Male" checked> ប្រុស (Male)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Female"> ស្រី (Female)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Other"> ផ្សេងៗ (Other)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ផ្នែកទី ២៖ កម្មវិធីសិក្សាដែលជ្រើសរើស -->
+            <fieldset class="form-group-fieldset">
+                <legend>២. កម្មវិធីសិក្សាដែលជ្រើសរើស (Academic Program)</legend>
+
+                <!-- មហាវិទ្យាល័យ និងជំនាញ -->
+                <div class="form-control">
+                    <label for="academicMajor">មហាវិទ្យាល័យ និងជំនាញ (Faculty &amp; Major) <span class="required-star">*</span></label>
+                    <select id="academicMajor" name="academicMajor" required>
+                        <option value="" disabled selected>-- សូមជ្រើសរើសជំនាញសិក្សា --</option>
+                        <optgroup label="មហាវិទ្យាល័យវិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យា">
+                            <option value="CS">Computer Science (វិទ្យាសាស្ត្រកុំព្យូទ័រ)</option>
+                            <option value="IT">Information Technology (បច្ចេកវិទ្យាព័ត៌មាន)</option>
+                            <option value="SE">Software Engineering (វិស្វកម្មសូហ្វវែរ)</option>
+                            <option value="CYBER">Cybersecurity &amp; Networking</option>
+                        </optgroup>
+                        <optgroup label="មហាវិទ្យាល័យពាណិជ្ជសាស្ត្រឌីជីថល">
+                            <option value="MIS">Management Information Systems (MIS)</option>
+                            <option value="ECOM">E-Commerce &amp; Digital Marketing</option>
+                        </optgroup>
+                    </select>
+                    <span class="error-msg" id="majorError">សូមជ្រើសរើសជំនាញមួយដែលអ្នកចង់សិក្សា។</span>
+                </div>
+
+                <!-- ចំនួនក្រេឌីត និង វេនសិក្សា -->
+                <div class="form-row-2">
+                    <div class="form-control">
+                        <label for="creditLoad">ចំនួនក្រេឌីតប្រចាំឆមាស (Credits):</label>
+                        <input type="number" id="creditLoad" name="creditLoad" value="18" min="12" max="24" step="1">
+                        <span class="helper-text">ចន្លោះពី ១២ ដល់ ២៤ ក្រេឌីត</span>
+                    </div>
+
+                    <div class="form-control">
+                        <label for="studyShift">វេនសិក្សា (Study Shift) <span class="required-star">*</span></label>
+                        <select id="studyShift" name="studyShift" required>
+                            <option value="Morning">វេនព្រឹក (08:00 - 11:15 AM)</option>
+                            <option value="Afternoon">វេនរសៀល (01:30 - 04:45 PM)</option>
+                            <option value="Evening">វេនយប់ (05:30 - 08:30 PM)</option>
+                            <option value="Weekend">វេនចុងសប្តាហ៍ (សៅរ៍ - អាទិត្យ)</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ផ្នែកទី ៣៖ សកម្មភាព និងសេចក្តីថ្លែងហេតុ -->
+            <fieldset class="form-group-fieldset">
+                <legend>៣. សកម្មភាព និងសេចក្តីថ្លែងហេតុ (Preferences &amp; Statement)</legend>
+
+                <!-- ក្លឹបសិក្សា -->
+                <div class="form-control">
+                    <span class="group-label">ក្លឹបសិក្សាដែលចាប់អារម្មណ៍ (Clubs of Interest):</span>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="clubs" value="WebDev"> Web Developers Club
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="clubs" value="AI"> AI &amp; Data Science Lab
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="clubs" value="Cyber"> Cyber Security Circle
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="clubs" value="Robotics"> Robotics &amp; IoT Society
+                        </label>
+                    </div>
+                </div>
+
+                <!-- សេចក្តីថ្លែងហេតុផ្ទាល់ខ្លួន -->
+                <div class="form-control">
+                    <label for="statement">សេចក្តីថ្លែងហេតុផ្ទាល់ខ្លួន (Statement of Purpose):</label>
+                    <textarea id="statement" name="statement" rows="4" maxlength="500" placeholder="រៀបរាប់ត្រួសៗពីគោលបំណង និងក្តីស្រមៃក្នុងការសិក្សាជំនាញនេះ..."></textarea>
+                    <div class="char-counter">
+                        <span id="charCount">0</span> / 500 តួអក្សរ
+                    </div>
+                </div>
+
+                <!-- ការយល់ព្រមតាមលក្ខខណ្ឌ -->
+                <div class="form-control">
+                    <label class="checkbox-label font-bold">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                        ខ្ញុំបាទ/នាងខ្ញុំសូមធានាថា រាល់ព័ត៌មានដែលបានផ្តល់ខាងលើពិតជាត្រឹមត្រូវប្រាកដមែន <span class="required-star">*</span>
+                    </label>
+                    <span class="error-msg" id="agreeError">អ្នកត្រូវតែយល់ព្រមតាមលក្ខខណ្ឌមុននឹងដាក់ពាក្យ។</span>
+                </div>
+            </fieldset>
+
+            <!-- ប៊ូតុងបញ្ជា -->
+            <div class="form-actions">
+                <button type="reset" id="btnReset" class="btn btn-outline">សម្អាតទម្រង់ (Reset)</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary">ដាក់ពាក្យស្នើសុំ (Submit Application)</button>
+            </div>
+
+        </form>
+
+        <!-- សារជូនដំណឹងពេលជោគជ័យ -->
+        <div id="submitAlert" class="alert-success" role="alert" hidden>
+            <img src="images/security-icon.svg" alt="Success" class="alert-icon">
+            <div>
+                <h4>ការចុះឈ្មោះទទួលបានជោគជ័យ! (Registration Successful)</h4>
+                <p>ទិន្នន័យត្រូវបានផ្ទៀងផ្ទាត់ និងត្រៀមបញ្ជូនទៅកាន់ Server ប្រកបដោយសុវត្ថិភាព។ សូមពិនិត្យមើល Payload ក្នុងប្រអប់ Live JSON នៅខាងស្តាំដៃ។</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

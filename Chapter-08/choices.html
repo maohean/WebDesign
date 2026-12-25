@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choices and Buttons</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .inline { display: inline; font-weight: normal; margin-right: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Course Survey</h1>
+    <form action="result.html" method="get">
+        <!-- Radio៖ name ដូចគ្នា = ជ្រើសបានតែមួយ -->
+        <p><strong>Year of study</strong></p>
+        <input type="radio" id="y2" name="year" value="2">
+        <label for="y2" class="inline">Year 2</label>
+        <input type="radio" id="y3" name="year" value="3" checked>
+        <label for="y3" class="inline">Year 3</label>
+
+        <!-- Checkbox៖ ជ្រើសបានច្រើន -->
+        <p><strong>Skills you have</strong></p>
+        <input type="checkbox" id="html" name="skills" value="html" checked>
+        <label for="html" class="inline">HTML</label>
+        <input type="checkbox" id="css" name="skills" value="css">
+        <label for="css" class="inline">CSS</label>
+        <input type="checkbox" id="js" name="skills" value="js">
+        <label for="js" class="inline">JavaScript</label>
+
+        <!-- Select និង Option៖ Dropdown -->
+        <label for="dept">Department</label>
+        <select id="dept" name="dept">
+            <option value="">-- Choose --</option>
+            <option value="it" selected>Information Technology</option>
+            <option value="ba">Business Administration</option>
+            <option value="ee">Electrical Engineering</option>
+        </select>
+
+        <!-- Textarea៖ អត្ថបទច្រើនបន្ទាត់ -->
+        <label for="comment">Comments</label>
+        <textarea id="comment" name="comment" rows="4" cols="40"></textarea>
+
+        <!-- Submit និង Reset -->
+        <br>
+        <button type="submit">Send</button>
+        <button type="reset">Clear</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Header and Floating Action Button</title>
+    <link rel="stylesheet" href="css/header-fab.css">
+</head>
+<body>
+    <!-- ១. Header ជាប់ខាងលើ (sticky) -->
+    <header class="site-header">
+        <a class="logo" href="#">Tonle<span>Shop</span></a>
+        <nav class="nav">
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+        </nav>
+        <!-- ២. Cart icon ជាមួយ Badge (absolute) -->
+        <a class="cart" href="#" aria-label="Cart, 3 items">🛒<span class="badge">3</span></a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Fresh from the Tonle Sap</h1>
+            <p>Scroll down: the header stays at the top and the chat button stays in the corner.</p>
+        </section>
+
+        <section class="content">
+            <h2>Our story</h2>
+            <p>We work with fishing families around the lake to sell dried fish, palm sugar and
+               handmade baskets directly to customers in Phnom Penh.</p>
+            <h2>How to order</h2>
+            <p>Choose your products, add them to the cart and pay by KHQR. We deliver in
+               two days anywhere in the city.</p>
+            <h2>Delivery</h2>
+            <p>Free delivery for orders over $20. Same-day delivery is available in
+               Daun Penh and Chamkar Mon.</p>
+            <h2>Contact</h2>
+            <p>Call 012 345 678 or press the chat button in the bottom-right corner.</p>
+        </section>
+    </main>
+
+    <!-- ៣. Floating Action Button (fixed) ជាមួយ Tooltip -->
+    <a class="fab" href="#" aria-label="Chat with us">
+        💬
+        <span class="fab-label">Chat with us</span>
+    </a>
+</body>
+</html>

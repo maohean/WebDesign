@@ -1,0 +1,51 @@
+/* css/pseudo.css */
+body { font-family: Arial, sans-serif; padding: 16px; color: #37474F; }
+h2 { font-size: 15px; color: #78909C; text-transform: uppercase; margin: 16px 0 8px; }
+
+/* ---- Pseudo-classes: ស្ថានភាព (States) ---- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: #1565C0;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+.btn:hover { background-color: #0D47A1; }        /* ពេលដាក់ Mouse */
+.btn:active { transform: scale(0.96); }          /* ពេលកំពុងចុច */
+input:focus {                                     /* ពេលកំពុងវាយ */
+    outline: 3px solid #FFB300;
+    border-color: #FFB300;
+}
+input::placeholder { color: #B0BEC5; }
+
+/* ---- Pseudo-classes: រចនាសម្ព័ន្ធ (Structure) ---- */
+.list { list-style: none; padding: 0; width: 260px; }
+.list li { padding: 8px 12px; }
+.list li:nth-child(odd) { background-color: #F5F5F5; }       /* ជួរសេស */
+.list li:first-child { font-weight: bold; color: #0D47A1; }  /* ធាតុទីមួយ */
+.list li:last-child { border-bottom: 3px solid #00897B; }    /* ធាតុចុងក្រោយ */
+
+/* ---- Pseudo-elements ---- */
+.story { max-width: 480px; }
+.story::first-letter {                 /* អក្សរទីមួយ */
+    float: left;
+    font-size: 44px;
+    line-height: 1;
+    padding-right: 6px;
+    color: #E65100;
+}
+.story::first-line { font-weight: bold; }        /* បន្ទាត់ទីមួយ */
+.new::before {                                    /* មាតិកាមុន Element */
+    content: "★ ";
+    color: #FFB300;
+}
+.new::after {                                     /* មាតិកាក្រោយ Element */
+    content: " NEW";
+    font-size: 11px;
+    padding: 2px 6px;
+    margin-left: 6px;
+    border-radius: 8px;
+    background-color: #C62828;
+    color: #FFFFFF;
+}

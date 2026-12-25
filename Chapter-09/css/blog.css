@@ -1,0 +1,70 @@
+/* css/blog.css៖ Semantic Blog Website */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #263238;
+    background: #F5F9FF;
+}
+/* ក្បាលទំព័រ */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: #0D47A1;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+}
+nav ul { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; }
+nav a { color: #BBDEFB; text-decoration: none; }
+nav a[aria-current="page"] { color: #FFFFFF; border-bottom: 2px solid #FFB300; }
+/* ប្លង់ពីរជួរឈរ (រៀនលម្អិតនៅ Module 4) */
+.layout {
+    display: flex;
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+main { flex: 3; }
+aside { flex: 1; }
+h1 { color: #0D47A1; margin-top: 0; }
+/* កាតអត្ថបទ */
+article {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.1);
+}
+article h2 { color: #0D47A1; margin: 0; }
+article h3 { color: #00897B; margin-bottom: 0; }
+.meta, .tags { color: #78909C; font-size: 14px; margin: 4px 0; }
+figure { margin: 16px 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; display: block; }
+figcaption { font-size: 14px; color: #546E7A; text-align: center; margin-top: 6px; }
+/* ផ្នែកខាង */
+aside section {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+aside h2 { font-size: 18px; color: #00897B; margin-top: 0; }
+.avatar { border-radius: 50%; }
+/* ជើងទំព័រ */
+.site-footer {
+    text-align: center;
+    padding: 16px;
+    background: #263238;
+    color: #CFD8DC;
+}
+.site-footer a { color: #FFE082; }

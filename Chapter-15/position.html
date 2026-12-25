@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Position</title>
+    <link rel="stylesheet" href="css/position.css">
+</head>
+<body>
+    <div class="demo">
+        <!-- static និង relative -->
+        <div class="box static">static</div>
+        <div class="box relative">relative<br>top 20 · left 40</div>
+        <div class="box static">static (keeps its place)</div>
+    </div>
+
+    <!-- absolute ក្នុង parent ដែលជា relative -->
+    <div class="parent">
+        parent: position relative
+        <span class="abs tl">top 0 · left 0</span>
+        <span class="abs br">bottom 10 · right 10</span>
+        <span class="abs center">centered</span>
+    </div>
+
+    <!-- sticky ក្នុងប្រអប់ដែល Scroll -->
+    <div class="scroller">
+        <h3 class="sticky">A — sticky heading</h3>
+        <p>Angkor · Angkor Thom · Bakong · Banteay Srei · Bayon</p>
+        <h3 class="sticky">B — sticky heading</h3>
+        <p>Battambang · Bokor · Boeung Kak · Banlung</p>
+        <h3 class="sticky">K — sticky heading</h3>
+        <p>Kampot · Kep · Kratie · Koh Kong · Kampong Cham</p>
+    </div>
+
+    <!-- fixed៖ នៅកន្លែងដដែល ទោះ Scroll ទំព័រ -->
+    <a class="fixed" href="#">↑ fixed</a>
+</body>
+</html>

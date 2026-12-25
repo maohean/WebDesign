@@ -1,0 +1,115 @@
+/* =========================================================
+   nav.css — Navigation Menu (Chapter 11 Lab)
+   ========================================================= */
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #263238;
+    background-color: #F5F7FA;
+}
+
+main {
+    padding: 24px 32px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    background-color: #102A43;
+}
+
+/* Logo៖ Descendant selector សម្រាប់ <span> ក្នុង .logo */
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #FFB300;
+}
+
+/* ---------- Navigation ---------- */
+/* Child selector៖ តែ <ul> ដែលជាកូនផ្ទាល់របស់ .main-nav */
+.main-nav > ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav a {
+    position: relative;
+    display: block;
+    padding: 22px 12px;
+    color: #BCCCDC;
+    text-decoration: none;
+}
+
+/* Pseudo-element៖ បន្ទាត់ក្រោម (Underline) ដែលលាក់ជាមុន */
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #FFB300;
+    transform: scaleX(0);
+    transition: transform 0.2s;
+}
+
+/* Pseudo-class៖ ពេលដាក់ Mouse */
+.main-nav a:hover {
+    color: #FFFFFF;
+}
+
+.main-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Attribute selector៖ ទំព័របច្ចុប្បន្ន */
+.main-nav a[aria-current="page"] {
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.main-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* Keyboard focus (Accessibility) */
+.main-nav a:focus-visible {
+    outline: 3px solid #FFB300;
+    outline-offset: -6px;
+}
+
+/* ប៊ូតុង Call to Action (Class + Element) */
+.main-nav a.cta {
+    margin: 12px 0 12px 8px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: #102A43;
+    font-weight: bold;
+    background-color: #FFB300;
+}
+
+.main-nav a.cta::after {
+    display: none;
+}
+
+.main-nav a.cta:hover {
+    background-color: #FFCA28;
+}

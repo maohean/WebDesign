@@ -1,0 +1,19 @@
+/* css/specificity.css */
+body { font-family: Arial, sans-serif; padding: 16px; }
+p, a { display: block; padding: 10px 14px; margin: 8px 0; border-radius: 8px; font-weight: bold; }
+
+/* Rule ៤ សម្រាប់ <p id="intro" class="text"> */
+p             { color: #C62828; }   /* (0,0,1) */
+.text         { color: #EF6C00; }   /* (0,1,0) */
+.card .text   { color: #2E7D32; }   /* (0,2,0) */
+#intro        { color: #1565C0; }   /* (1,0,0) ← ឈ្នះ */
+
+#intro { background-color: #E3F2FD; }
+
+/* Specificity ស្មើគ្នា (0,1,0)៖ Rule ក្រោយឈ្នះ */
+.b { background-color: #F3E5F5; color: #6A1B9A; }
+.a { background-color: #FFF8E1; color: #E65100; }
+
+/* #main-nav a = (1,0,1) — ខ្លាំងជាង .link-blue (0,1,0) */
+#main-nav a { color: #455A64; background-color: #ECEFF1; }
+.link-blue  { color: #1565C0; background-color: #E3F2FD; }

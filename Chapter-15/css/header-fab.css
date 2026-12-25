@@ -1,0 +1,135 @@
+/* =========================================================
+   header-fab.css — Sticky Header + FAB (Chapter 15 Lab)
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #263238;
+    background-color: #F5F7FA;
+}
+
+/* ---------- 1. Sticky header ---------- */
+.site-header {
+    position: sticky;            /* ជាប់ខាងលើពេល Scroll */
+    top: 0;
+    z-index: 100;                /* នៅលើខ្លឹមសារទាំងអស់ */
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 64px;
+    padding: 0 24px;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    margin-right: auto;          /* រុញ Nav និង Cart ទៅខាងស្តាំ */
+    font-size: 22px;
+    font-weight: bold;
+    color: #00695C;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #FF8F00;
+}
+
+.nav a {
+    display: inline-block;       /* padding បញ្ឈរដំណើរការ */
+    padding: 8px 12px;
+    color: #37474F;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: #00695C;
+}
+
+/* ---------- 2. Cart badge ---------- */
+.cart {
+    position: relative;          /* ចំណុចយោងសម្រាប់ .badge */
+    font-size: 26px;
+    text-decoration: none;
+}
+
+.badge {
+    position: absolute;
+    top: -4px;
+    right: -10px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid #FFFFFF;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 16px;
+    text-align: center;
+    color: #FFFFFF;
+    background-color: #C62828;
+}
+
+/* ---------- 3. Page content ---------- */
+.hero {
+    padding: 64px 24px;
+    text-align: center;
+    color: #FFFFFF;
+    background-image: linear-gradient(135deg, #00695C, #26A69A);
+}
+
+.hero h1 {
+    margin: 0 0 8px;
+}
+
+.content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 24px 120px;    /* ចន្លោះក្រោម មិនឱ្យ FAB គ្របអត្ថបទ */
+}
+
+/* ---------- 4. Floating Action Button ---------- */
+.fab {
+    position: fixed;             /* គិតពីអេក្រង់ */
+    right: 24px;
+    bottom: 24px;
+    z-index: 200;                /* លើ Header ផងដែរ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 26px;
+    text-decoration: none;
+    background-color: #FF8F00;
+    box-shadow: 0 6px 18px rgba(255, 143, 0, 0.45);
+}
+
+/* Tooltip ខាងឆ្វេង FAB */
+.fab-label {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 14px;
+    color: #FFFFFF;
+    background-color: #263238;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.fab:hover .fab-label,
+.fab:focus-visible .fab-label {
+    opacity: 1;
+}

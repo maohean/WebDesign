@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submitted Data</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #B0BEC5; padding: 8px 12px; text-align: left; }
+        th { background: #263238; color: #FFFFFF; }
+        code { background: #ECEFF1; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <h1>Submitted Data</h1>
+    <p>The browser sent this query string (method="get"):</p>
+    <p><code id="query"></code></p>
+    <table>
+        <thead><tr><th>name</th><th>value</th></tr></thead>
+        <tbody id="rows"></tbody>
+    </table>
+    <p><a href="javascript:history.back()">&#8592; Back to the form</a></p>
+
+    <!-- កូដ JavaScript តូចមួយសម្រាប់ Demo (មិនចាំបាច់រៀនឥឡូវ) -->
+    <script>
+        const params = new URLSearchParams(location.search);
+        document.getElementById("query").textContent = location.search || "(empty)";
+        for (const [name, value] of params) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = "<td></td><td></td>";
+            tr.children[0].textContent = name;
+            tr.children[1].textContent = value;
+            document.getElementById("rows").appendChild(tr);
+        }
+    </script>
+</body>
+</html>

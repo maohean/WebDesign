@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+    <h1>Student Registration</h1>
+    <p class="note">Fields marked * are required.</p>
+
+    <!-- Demo៖ GET + result.html ដើម្បីមើលទិន្នន័យ ; ប្រព័ន្ធពិតប្រើ POST -->
+    <form action="result.html" method="get">
+
+        <!-- ក្រុមទី១៖ ព័ត៌មានផ្ទាល់ខ្លួន -->
+        <fieldset>
+            <legend>Personal information</legend>
+            <div class="row">
+                <label for="name">Full name *</label>
+                <input type="text" id="name" name="name"
+                       placeholder="e.g. Sok Dara" required>
+            </div>
+            <div class="row">
+                <label for="dob">Date of birth *</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <div class="row">
+                <span class="label">Gender *</span>
+                <input type="radio" id="male" name="gender" value="M" required>
+                <label for="male" class="inline">Male</label>
+                <input type="radio" id="female" name="gender" value="F">
+                <label for="female" class="inline">Female</label>
+            </div>
+        </fieldset>
+
+        <!-- ក្រុមទី២៖ ទំនាក់ទំនង -->
+        <fieldset>
+            <legend>Contact</legend>
+            <div class="row">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email"
+                       placeholder="name@example.com" required>
+            </div>
+            <div class="row">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="012345678" pattern="0[0-9]{8,9}">
+            </div>
+        </fieldset>
+
+        <!-- ក្រុមទី៣៖ ការសិក្សា -->
+        <fieldset>
+            <legend>Study</legend>
+            <div class="row">
+                <label for="dept">Department *</label>
+                <select id="dept" name="dept" required>
+                    <option value="">-- Choose --</option>
+                    <option value="it">Information Technology</option>
+                    <option value="ba">Business Administration</option>
+                </select>
+            </div>
+            <div class="row">
+                <span class="label">Interests</span>
+                <input type="checkbox" id="web" name="interest" value="web">
+                <label for="web" class="inline">Web</label>
+                <input type="checkbox" id="mobile" name="interest" value="mobile">
+                <label for="mobile" class="inline">Mobile</label>
+                <input type="checkbox" id="data" name="interest" value="data">
+                <label for="data" class="inline">Data</label>
+            </div>
+            <div class="row">
+                <label for="note">Why do you want to join?</label>
+                <textarea id="note" name="note" rows="3" maxlength="300"></textarea>
+            </div>
+        </fieldset>
+
+        <!-- ប៊ូតុង -->
+        <button type="submit">Register</button>
+        <button type="reset" class="secondary">Clear</button>
+    </form>
+</body>
+</html>

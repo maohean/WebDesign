@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Travel blog about Siem Reap by Sok Dara">
+    <title>Siem Reap Travel Blog</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+    <!-- ១. ក្បាលទំព័រ៖ Logo + Navigation -->
+    <header class="site-header">
+        <a href="blog.html" class="brand">
+            <img src="images/logo.png" alt="" width="36" height="36"> Siem Reap Blog
+        </a>
+        <nav aria-label="Main menu">
+            <ul>
+                <li><a href="blog.html" aria-current="page">Home</a></li>
+                <li><a href="#places">Places</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <!-- ២. ខ្លឹមសារសំខាន់ (មានតែមួយក្នុងទំព័រ) -->
+        <main>
+            <h1>Stories from Siem Reap</h1>
+
+            <!-- ៣. Article៖ អត្ថបទឯករាជ្យមួយ -->
+            <article>
+                <header>
+                    <h2>Sunrise at Angkor Wat</h2>
+                    <p class="meta">By Sok Dara ·
+                        <time datetime="2026-11-20">20 November 2026</time></p>
+                </header>
+                <figure>
+                    <img src="images/angkor.jpg" alt="Angkor Wat temple at sunrise"
+                         width="600" height="400">
+                    <figcaption>Angkor Wat, built in the 12th century.</figcaption>
+                </figure>
+                <p>Arrive before 5:00 AM to find a good place near the lotus pond.
+                   Bring water and a light jacket.</p>
+                <footer>
+                    <p class="tags">Tags: temple, sunrise</p>
+                </footer>
+            </article>
+
+            <article id="places">
+                <header>
+                    <h2>A Boat Trip on Tonle Sap</h2>
+                    <p class="meta">By Sok Dara ·
+                        <time datetime="2026-11-27">27 November 2026</time></p>
+                </header>
+                <figure>
+                    <img src="images/tonle-sap.jpg" alt="Wooden boat on Tonle Sap Lake"
+                         width="600" height="400" loading="lazy">
+                    <figcaption>Floating houses on the largest lake in Southeast Asia.</figcaption>
+                </figure>
+                <!-- section៖ ផ្នែករងក្នុង Article -->
+                <section>
+                    <h3>How to get there</h3>
+                    <p>Take a tuk-tuk to Chong Khneas pier, about 30 minutes from town.</p>
+                </section>
+                <section>
+                    <h3>Best time to visit</h3>
+                    <p>Go in the late afternoon to see the sunset over the water.</p>
+                </section>
+            </article>
+        </main>
+
+        <!-- ៤. ខ្លឹមសារបន្ទាប់បន្សំ -->
+        <aside id="about">
+            <section>
+                <h2>About Me</h2>
+                <img src="images/avatar.jpg" alt="Portrait of Sok Dara" width="96" height="96" class="avatar">
+                <p>Web Design student who loves travel and photos.</p>
+            </section>
+            <section>
+                <h2>Popular Posts</h2>
+                <ul>
+                    <li><a href="#">Sunrise at Angkor Wat</a></li>
+                    <li><a href="#places">A Boat Trip on Tonle Sap</a></li>
+                    <li><a href="#">Food at the Old Market</a></li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+
+    <!-- ៥. ជើងទំព័រ -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Sok Dara · <a href="mailto:dara@example.com">dara@example.com</a></p>
+    </footer>
+</body>
+</html>

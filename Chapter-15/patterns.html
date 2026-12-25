@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Positioning Patterns</title>
+    <link rel="stylesheet" href="css/patterns.css">
+</head>
+<body>
+    <!-- ១. Badge លើ Icon -->
+    <div class="pattern">
+        <a class="cart" href="#">🛒<span class="badge">3</span></a>
+        <p>Badge</p>
+    </div>
+
+    <!-- ២. Caption លើរូបភាព -->
+    <div class="pattern">
+        <figure class="photo">
+            <img src="images/angkor.svg" alt="Angkor Wat at sunrise">
+            <figcaption>Angkor Wat</figcaption>
+        </figure>
+        <p>Image caption</p>
+    </div>
+
+    <!-- ៣. Tooltip -->
+    <div class="pattern">
+        <button class="tip" aria-describedby="t1">Help ?
+            <span class="tooltip" id="t1" role="tooltip">Click to open the FAQ</span>
+        </button>
+        <p>Tooltip</p>
+    </div>
+
+    <!-- ៤. Modal នៅកណ្តាល ជាមួយ Overlay -->
+    <div class="pattern modal-demo">
+        <div class="overlay"></div>
+        <div class="modal">
+            <button class="close" aria-label="Close">×</button>
+            <h3>Subscribe</h3>
+            <p>Get news every week.</p>
+        </div>
+        <p class="label">Modal</p>
+    </div>
+</body>
+</html>

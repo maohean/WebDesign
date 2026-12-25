@@ -1,0 +1,109 @@
+/* =========================================================
+   product.css — Product Card Component (Chapter 14 Lab)
+   ========================================================= */
+
+/* ---------- 1. Reset៖ border-box សម្រាប់គ្រប់ Element ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ---------- 2. Spacing scale (8px grid) ---------- */
+:root {
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --radius: 14px;
+    --brand: #E65100;
+}
+
+body {
+    margin: 0;
+    padding: var(--space-4);
+    font-family: Arial, sans-serif;
+    color: #263238;
+    background-color: #F5F7FA;
+}
+
+.page-title {
+    margin: 0 0 var(--space-3);
+}
+
+/* ---------- 3. Layout of the list ---------- */
+.product-list {
+    display: flex;               /* ដាក់ Cards ក្បែរគ្នា (Module 4) */
+    gap: var(--space-3);
+    align-items: stretch;        /* Cards មានកម្ពស់ស្មើគ្នា */
+}
+
+/* ---------- 4. Product component ---------- */
+.product {
+    display: flex;
+    flex-direction: column;
+    width: 260px;                /* border-box៖ 260px រួមទាំង border */
+    border: 1px solid #E0E0E0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: #FFFFFF;
+}
+
+.product__image {
+    display: block;              /* លុបចន្លោះតូចក្រោម <img> inline */
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.product__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;                     /* ពង្រីកពេញកម្ពស់ Card */
+    padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.product__title {
+    margin: 0 0 var(--space-1);
+    font-size: 18px;
+}
+
+.product__text {
+    margin: 0 0 var(--space-2);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #607D8B;
+}
+
+.product__price {
+    margin: auto 0 var(--space-2);   /* margin-top: auto រុញតម្លៃ និងប៊ូតុងទៅខាងក្រោម */
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--brand);
+}
+
+.product__button {
+    display: block;
+    padding: 12px var(--space-2);
+    border: 2px solid var(--brand);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--brand);
+}
+
+.product__button:hover {
+    color: #FFFFFF;
+    background-color: var(--brand);
+}
+
+/* ---------- 5. Modifier ---------- */
+.product--featured {
+    border: 3px solid var(--brand);   /* border ធំជាង ប៉ុន្តែទទឹងនៅតែ 260px */
+}
+
+.product--featured .product__button {
+    color: #FFFFFF;
+    background-color: var(--brand);
+}

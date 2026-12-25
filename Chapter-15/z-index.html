@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>z-index and Overflow</title>
+    <link rel="stylesheet" href="css/zindex.css">
+</head>
+<body>
+    <!-- z-index៖ លេខធំ នៅខាងលើ (ត្រូវមាន position) -->
+    <div class="stack">
+        <div class="layer one">z-index: 1</div>
+        <div class="layer two">z-index: 3</div>
+        <div class="layer three">z-index: 2</div>
+    </div>
+
+    <!-- overflow -->
+    <div class="ov">
+        <div class="o visible"><b>visible</b> — text spills out of the box and covers what comes next</div>
+        <div class="o hidden"><b>hidden</b> — the extra text is cut off at the border of the box</div>
+        <div class="o auto"><b>auto</b> — a scrollbar appears only when the content is too long</div>
+        <p class="ellipsis">text-overflow: ellipsis — Very long product name that does not fit</p>
+    </div>
+</body>
+</html>

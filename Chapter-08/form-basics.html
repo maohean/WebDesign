@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Types</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Create an Account</h1>
+
+    <!-- action៖ ទំព័រទទួលទិន្នន័យ ; method៖ របៀបផ្ញើ -->
+    <form action="result.html" method="get">
+        <!-- Text Input -->
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name">
+
+        <!-- Email Input៖ ពិនិត្យទម្រង់ @ -->
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+
+        <!-- Password Input៖ លាក់តួអក្សរ -->
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password">
+
+        <!-- Number Input៖ min, max -->
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="17" max="60">
+
+        <!-- Date Input៖ Date Picker -->
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" name="dob">
+
+        <button type="submit">Create account</button>
+    </form>
+</body>
+</html>

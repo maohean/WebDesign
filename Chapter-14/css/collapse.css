@@ -1,0 +1,14 @@
+/* css/collapse.css — Margin Collapse */
+body { margin: 0; padding: 16px; font-family: Arial, sans-serif; display: flex; gap: 24px; background-color: #FFF8E1; }
+.col { width: 300px; }
+.a, .b { padding: 14px; color: #FFFFFF; font-weight: bold; border-radius: 6px; }
+.a { margin-bottom: 30px; background-color: #1565C0; }
+.b { margin-top: 20px; background-color: #00897B; }
+.note { font-size: 13px; color: #6D4C41; }
+
+.parent { background-color: #F3E5F5; border-radius: 6px; margin-bottom: 16px; }
+.child { margin: 30px 0 0; padding: 10px; font-size: 15px; background-color: #6A1B9A; color: #FFFFFF; }
+
+/* ដំណោះស្រាយ៖ padding (ឬ border) បំបែក margin របស់មេ និងកូន */
+.fixed { padding-top: 1px; }
+.fixed .child { margin-top: 30px; }

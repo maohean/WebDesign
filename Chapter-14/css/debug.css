@@ -1,0 +1,18 @@
+/* css/debug.css — Debug Box Model */
+body { margin: 0; font-family: Arial, sans-serif; }
+
+.banner {
+    width: 100%;              /* 100% + padding 48px = ធំជាងអេក្រង់ */
+    padding: 24px;
+    color: #FFFFFF;
+    background-color: #C62828;
+    /* ដំណោះស្រាយ៖ box-sizing: border-box; */
+}
+
+.content { padding: 16px 24px; }
+h1 { margin-top: 0; }
+
+/* គន្លឹះ Debug៖ គូសស៊ុមគ្រប់ Element (outline មិនបន្ថែមទំហំ) */
+.debug * {
+    outline: 1px solid rgba(255, 0, 0, 0.6);
+}

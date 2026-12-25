@@ -1,0 +1,40 @@
+/* css/display.css */
+body { margin: 0; padding: 12px 20px; font-family: Arial, sans-serif; color: #263238; }
+h2 { margin: 14px 0 6px; font-size: 14px; color: #78909C; }
+p { margin: 0; }
+
+/* block៖ ចាប់ផ្តើមបន្ទាត់ថ្មី ហើយលាតពេញទទឹង */
+.block {
+    display: block;
+    width: 220px;              /* width ដំណើរការ */
+    padding: 8px;
+    margin-bottom: 6px;
+    background-color: #BBDEFB;
+    border: 2px solid #1565C0;
+}
+
+/* inline៖ នៅលើបន្ទាត់ជាមួយអត្ថបទ ; width/height មិនដំណើរការ */
+.inline {
+    display: inline;
+    width: 200px;              /* ត្រូវបានមិនអើពើ */
+    padding: 4px 8px;
+    background-color: #FFE0B2;
+    border: 2px solid #E65100;
+}
+
+/* inline-block៖ នៅលើបន្ទាត់ ប៉ុន្តែ width/height ដំណើរការ */
+.ib {
+    display: inline-block;
+    width: 90px;
+    height: 50px;
+    margin-right: 8px;
+    line-height: 50px;
+    text-align: center;
+    background-color: #C8E6C9;
+    border: 2px solid #2E7D32;
+}
+
+/* none៖ មិនបង្ហាញ ហើយមិនយកកន្លែង */
+.gone {
+    display: none;
+}

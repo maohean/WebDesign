@@ -1,0 +1,44 @@
+/* css/colors.css — ទម្រង់ពណ៌ក្នុង CSS */
+body { margin: 0; padding: 20px; font-family: Arial, sans-serif; color: #263238; }
+h1 { margin: 0 0 12px; font-size: 22px; }
+h2 { margin: 18px 0 8px; font-size: 15px; color: #78909C; text-transform: uppercase; }
+.row { display: flex; gap: 10px; }
+code { font-size: 12px; }
+
+.sw { flex: 1; padding: 14px 10px; border-radius: 10px; color: #FFFFFF; font-weight: bold; }
+
+/* ពណ៌ដូចគ្នា សរសេរ ៤ របៀប */
+.name { background-color: tomato; }
+.hex  { background-color: #FF6347; }
+.rgb  { background-color: rgb(255, 99, 71); }
+.hsl  { background-color: hsl(9, 100%, 64%); }
+
+/* Alpha = 0.5៖ មើលឃើញផ្ទៃខាងក្រោយ 50% */
+.rgba { background-color: rgba(255, 99, 71, 0.5); color: #263238; }
+
+/* RGBA លើរូបភាព */
+.photo {
+    height: 150px;
+    border-radius: 12px;
+    background-image: url("../images/angkor.svg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+}
+.overlay {
+    margin: 0;
+    width: 100%;
+    padding: 12px 16px;
+    color: #FFFFFF;
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 0 0 12px 12px;
+}
+
+/* HSL៖ Hue 210 (ខៀវ) Saturation 80% ប្តូរតែ Lightness */
+.tone { flex: 1; padding: 16px 0; text-align: center; border-radius: 8px; font-weight: bold; }
+.t1 { background-color: hsl(210, 80%, 30%); color: #FFFFFF; }
+.t2 { background-color: hsl(210, 80%, 45%); color: #FFFFFF; }
+.t3 { background-color: hsl(210, 80%, 60%); color: #FFFFFF; }
+.t4 { background-color: hsl(210, 80%, 75%); }
+.t5 { background-color: hsl(210, 80%, 90%); }
