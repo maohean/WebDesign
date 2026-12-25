@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!-- ========================================================================== -->
+<!-- មុខវិជ្ជា៖ ការរចនាគេហទំព័រ (Web Design — Bachelor Year 3)                  -->
+<!-- ម៉ូឌុល ០២៖ HTML5 | ជំពូកទី ៦៖ តំណភ្ជាប់ រូបភាព និងពហុព័ត៌មាន                  -->
+<!-- គម្រោងអនុវត្ត៖ គេហទំព័រផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន (Personal Portfolio Homepage)   -->
+<!-- ========================================================================== -->
+<html lang="km" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="គេហទំព័រផលប័ត្រស្នាដៃផ្ទាល់ខ្លួនរបស់ ឆាម​ ធឿប — Frontend Web Developer និងនិស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ">
+    <meta name="keywords" content="Portfolio, HTML5 Links, Images, Audio, Video, iframe, Web Design, Chham Theurp, Cambodia">
+    <meta name="author" content="ឆាម ធឿប (Chham Theurp)">
+
+    <title>ផលប័ត្រស្នាដៃ | ឆាម ធឿប (Chham Theurp) - Web Developer Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Siemreap&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+    <!-- ====================================================================== -->
+    <!-- របារឧបករណ៍ជំនួយការសិក្សាអន្តរកម្ម (Learning Tools HUD)                    -->
+    <!-- ====================================================================== -->
+    <!-- ====================================================================== -->
+    <!-- របាររុករកទំព័រ (MAIN STICKY NAVIGATION BAR)                             -->
+    <!-- បង្ហាញការប្រើប្រាស់ Internal Jump Links (#id) និង Smooth Scrolling     -->
+    <!-- ====================================================================== -->
+    <nav id="navbar" class="main-nav" aria-label="Main Navigation">
+        <div class="nav-container">
+            <a href="#top" class="brand-link" title="ត្រឡប់ទៅផ្នែកខាងលើគេបង្អស់">
+                <span class="brand-icon">🌐</span>
+                <strong>Chham Theurp</strong> | Portfolio
+            </a>
+
+            <!-- បញ្ជីតំណភ្ជាប់រុករកផ្ទៃក្នុងទំព័រ (Internal Anchor Links) -->
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-item">អំពីខ្ញុំ (About)</a></li>
+                <li><a href="#portfolio" class="nav-item">ស្នាដៃ (Portfolio)</a></li>
+                <li><a href="#multimedia" class="nav-item">ពហុព័ត៌មាន (Media)</a></li>
+                <li><a href="#contact" class="nav-item">ទំនាក់ទំនង (Contact)</a></li>
+            </ul>
+
+            <!-- តំណភ្ជាប់ខាងក្រៅទៅកាន់ GitHub (External Link with Security Attributes) -->
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-github-nav" title="បើកមើលគណនី GitHub ក្នុង Tab ថ្មី">
+                🐙 GitHub ↗
+            </a>
+        </div>
+    </nav>
+
+    <!-- ប្រអប់ផ្ទុកខ្លឹមសារទាំងមូល (Main Container) -->
+    <main class="container">
+
+        <!-- ================================================================== -->
+        <!-- ផ្នែក HERO BANNER                                                   -->
+        <!-- បង្ហាញរូបភាព Profile ដោយប្រើ <img> ជាមួយ width, height, alt        -->
+        <!-- ================================================================== -->
+        <section id="hero" class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-image-wrapper">
+                    <!-- ស្លាករូបភាព <img> ពេញលេញតាមស្តង់ដារ W3C -->
+                    <img src="images/IMG_0314 (2).JPG" 
+                         alt="រូបថតផ្លូវការរបស់ ឆាម​ ធឿប និស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ និង Frontend Developer" 
+                         width="180" 
+                         height="180" 
+                         class="profile-avatar"
+                         loading="eager">
+                </div>
+                <div class="hero-content">
+                    <span class="badge-tag">Frontend Web Developer</span>
+                    <h1 class="hero-title">ឆាម​ ធឿប (Chham Theurp)</h1>
+                    <p class="hero-subtitle">
+                        ស្វាគមន៍មកកាន់គេហទំព័រផលប័ត្រស្នាដៃ! ខ្ញុំជានិស្សិតឆ្នាំទី ៣ ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ នៃវិទ្យាស្ថានបច្ចេកវិទ្យាឌីជីថល ដែលផ្តោតលើការកសាងគេហទំព័រទំនើប លឿន និងស្របតាមស្តង់ដារអន្តរជាតិ W3C។
+                    </p>
+                    <div class="hero-actions">
+                        <!-- តំណភ្ជាប់ផ្ទៃក្នុងទំព័រ (Internal Jump Links) -->
+                        <a href="#portfolio" class="btn btn-primary">📁 មើលស្នាដៃគម្រោង</a>
+                        <a href="#contact" class="btn btn-secondary">✉️ ទំនាក់ទំនងមកខ្ញុំ</a>
+                        <!-- តំណភ្ជាប់ទាញយកឯកសារ Relative URL -->
+                        <a href="#about" class="btn btn-outline">📄 ប្រវត្តិរូបសង្ខេប</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- ផ្នែកទី ១៖ អំពីខ្ញុំ (ABOUT SECTION)                                  -->
+        <!-- បង្ហាញ Relative Links និងរូបភាពពន្យល់បច្ចេកទេស                         -->
+        <!-- ================================================================== -->
+        <section id="about" class="content-section">
+            <h2 class="section-title">១. អំពីខ្ញុំ និងគោលការណ៍ការងារ (About Me)</h2>
+            <div class="about-card">
+                <p>
+                    នៅក្នុងការអភិវឌ្ឍគេហទំព័រទំនើប ខ្ញុំតែងតែប្រកាន់ខ្ជាប់នូវគោលការណ៍ស្នូលចំនួន ៣៖
+                </p>
+                <!-- បញ្ជីលក្ខណៈពិសេសសុទ្ធ (Pure Bullet List) គ្មានលេខរៀងឡើយ -->
+                <ul class="bullet-list">
+                    <li><strong>រចនាសម្ព័ន្ធកូដច្បាស់លាស់ (Semantic Structure)៖</strong> ប្រើប្រាស់ស្លាក HTML5 ត្រឹមត្រូវតាមអត្ថន័យ ដើម្បីបង្កើន SEO និង Accessibility សម្រាប់ Screen Readers។</li>
+                    <li><strong>ប្រសិទ្ធភាពរូបភាព (Image Optimization)៖</strong> កំណត់ទំហំ <code>width</code> និង <code>height</code> ច្បាស់លាស់ ដើម្បីជៀសវាងបញ្ហាទំព័ររលាក់ (Cumulative Layout Shift - CLS) និងប្រើប្រាស់ <code>loading="lazy"</code> ដើម្បីសន្សំសំចៃ Bandwidth។</li>
+                    <li><strong>សន្តិសុខនៃតំណភ្ជាប់ (Link Security)៖</strong> រាល់ External Links ទាំងអស់ដែលបើកក្នុង <code>target="_blank"</code> ត្រូវតែភ្ជាប់ជាមួយ <code>rel="noopener noreferrer"</code> ជាដាច់ខាត ដើម្បីការពារការវាយប្រហារបែប Tabnabbing។</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- ផ្នែកទី ២៖ ស្នាដៃគម្រោង (PORTFOLIO GALLERY)                           -->
+        <!-- បង្ហាញរូបភាព Project Cards, loading="lazy", External & Absolute URLs -->
+        <!-- ================================================================== -->
+        <section id="portfolio" class="content-section">
+            <h2 class="section-title">២. ស្នាដៃគម្រោងដែលបានបង្កើត (Portfolio Projects)</h2>
+            <p class="section-desc">
+                ខាងក្រោមនេះជាគម្រោងជាក់ស្តែងដែលបានបង្កើតឡើង ដោយប្រើប្រាស់បច្ចេកវិទ្យា HTML5, CSS3, និង JavaScript៖
+            </p>
+
+            <div class="portfolio-grid">
+                <!-- Project Card 1 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="images/java_programming.png" 
+                             alt="ផ្ទាំងបង្ហាញគំរូនៃគេហទំព័រព័ត៌មាននិស្សិតវិទ្យាស្ថាន Academy Portal" 
+                             width="600" 
+                             height="360" 
+                             class="card-img" 
+                             loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-category">Web Application</span>
+                        <h3 class="card-title">គេហទំព័រព័ត៌មាននិស្សិត (Academy Portal)</h3>
+                        <p class="card-text">
+                            ប្រព័ន្ធគ្រប់គ្រង និងបង្ហាញកាលវិភាគសិក្សា លទ្ធផលប្រឡង និងព្រឹត្តិការណ៍និស្សិត។ រៀបចំឡើងដោយប្រើប្រាស់ Semantic HTML5 និង CSS Grid។
+                        </p>
+                        <div class="card-links">
+                            <!-- External Absolute URL with security attributes -->
+                            <a href="https://example.com/demo1" target="_blank" rel="noopener noreferrer" class="link-btn link-external" title="បើកមើល Live Demo លើគេហទំព័រក្រៅ">
+                                🚀 Live Demo ↗
+                            </a>
+                            <a href="https://github.com/example/university-portal" target="_blank" rel="noopener noreferrer" class="link-btn link-github" title="បើកមើល Source Code លើ GitHub">
+                                📂 Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 2 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="images/IP 18pro.jpg" 
+                             alt="ផ្ទាំងបង្ហាញគំរូនៃគេហទំព័រទេសចរណ៍ធម្មជាតិកម្ពុជា Eco-Cambodia" 
+                             width="600" 
+                             height="360" 
+                             class="card-img" 
+                             loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-category">UI/UX & Frontend</span>
+                        <h3 class="card-title">ទេសចរណ៍ធម្មជាតិកម្ពុជា (Eco-Cambodia)</h3>
+                        <p class="card-text">
+                            គេហទំព័រផ្សព្វផ្សាយតំបន់ទេសចរណ៍ធម្មជាតិ និងការការពារបរិស្ថាននៅកម្ពុជា ជាមួយការបង្កើនប្រសិទ្ធភាពរូបភាពតាមទូរស័ព្ទដៃ។
+                        </p>
+                        <div class="card-links">
+                            <a href="https://example.com/demo2" target="_blank" rel="noopener noreferrer" class="link-btn link-external" title="បើកមើល Live Demo">
+                                🚀 Live Demo ↗
+                            </a>
+                            <a href="https://github.com/example/eco-cambodia" target="_blank" rel="noopener noreferrer" class="link-btn link-github" title="បើកមើល Source Code">
+                                📂 Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- ផ្នែកទី ៣៖ ពហុព័ត៌មាន (MULTIMEDIA: AUDIO, VIDEO & EMBEDS)             -->
+        <!-- បង្ហាញស្លាក <audio>, <video>, និង <iframe>                           -->
+        <!-- ================================================================== -->
+        <section id="multimedia" class="content-section">
+            <h2 class="section-title">៣. ពហុព័ត៌មានក្នុងគេហទំព័រ (Multimedia & Embeds)</h2>
+            <p class="section-desc">
+                បង្ហាញការប្រើប្រាស់ Native HTML5 Media Tags និងការបង្កប់មាតិកាខាងក្រៅ (Embedded Content)៖
+            </p>
+
+            <div class="media-layout-grid">
+                <!-- Video Box -->
+                <div class="media-box video-box">
+                    <h3 class="media-title">🎥 វីដេអូបទបង្ហាញគម្រោង (Native HTML5 &lt;video&gt;)</h3>
+                    <p class="media-desc">
+                        ដំណើរការផ្ទាល់ក្នុង Browser តាមរយៈស្លាក <code>&lt;video&gt;</code> ដោយមិនចាំបាច់ប្រើ Plugin ខាងក្រៅ និងមានភ្ជាប់ Poster Image៖
+                    </p>
+                    <div class="video-container">
+                        <video controls 
+                               poster="images/images.jpg" 
+                               width="100%" 
+                               preload="metadata"
+                               class="native-video-player">
+                            <source src="media/song01.wav" type="video/wav">
+                            <source src="media/song01.wav" type="video/wav">
+                            <p>
+                                កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការចាក់វីដេអូ HTML5 ឡើយ។ សូមទាញយកវីដេអូតាមរយៈ <a href="media/song01.wav">តំណភ្ជាប់នេះ</a>។
+                            </p>
+                        </video>
+                    </div>
+                    <span class="media-tag-hint">Syntax: &lt;video controls poster="..."&gt; &lt;source src="..." type="video/wav"&gt; &lt;/video&gt;</span>
+                </div>
+
+                <!-- Audio Box -->
+                <div class="media-box audio-box">
+                    <h3 class="media-title">🎵 សំឡេងបទបង្ហាញសង្ខេប (Native HTML5 &lt;audio&gt;)</h3>
+                    <p class="media-desc">
+                        ចាក់សំឡេងពន្យល់សង្ខេបអំពីគម្រោងតាមរយៈស្លាក <code>&lt;audio&gt;</code>៖
+                    </p>
+                    <div class="audio-container">
+                        <audio controls preload="none" class="native-audio-player">
+                            <source src="media/podcast-intro.mp3" type="audio/mpeg">
+                            <source src="media/podcast-intro.ogg" type="audio/ogg">
+                            <p>Browser របស់អ្នកមិនគាំទ្រ HTML5 Audio ឡើយ។</p>
+                        </audio>
+                    </div>
+                    <span class="media-tag-hint">Syntax: &lt;audio controls&gt; &lt;source src="..." type="audio/mpeg"&gt; &lt;/audio&gt;</span>
+
+                    <!-- YouTube Embed Wrapper -->
+                    <div class="youtube-embed-section">
+                        <h4 class="sub-media-title">📺 វីដេអូបង្កប់ពី YouTube (&lt;iframe&gt;)</h4>
+                        <div class="responsive-iframe-wrapper">
+                            <!-- YouTube Embed with Sandbox and Security flags -->
+                            <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" 
+                                    title="វីដេអូបង្រៀនបង្កើតគេហទំព័រ HTML5" 
+                                    loading="lazy" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- ផ្នែកទី ៤៖ ព័ត៌មានទំនាក់ទំនង (CONTACT, MAILTO, TEL & MAP IFRAME)       -->
+        <!-- ================================================================== -->
+        <section id="contact" class="content-section">
+            <h2 class="section-title">៤. ព័ត៌មានទំនាក់ទំនងផ្លូវការ (Contact & Location)</h2>
+
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <h3>ទាក់ទងខ្ញុំបាទផ្ទាល់</h3>
+                    <p>
+                        លោកអ្នកអាចធ្វើការទាក់ទងមកខ្ញុំបាទសម្រាប់ការងារ គម្រោងសហការ ឬការពិគ្រោះយោបល់បច្ចេកវិទ្យា៖
+                    </p>
+
+                    <div class="contact-links-list">
+                        <!-- Email Link with Subject & Body parameters -->
+                        <div class="contact-link-row">
+                            <span class="icon">📧</span>
+                            <div class="details">
+                                <strong>ផ្ញើសារអ៊ីមែល (Mailto Protocol)៖</strong><br>
+                                <a href="mailto:chham.theurp@example.edu.kh?subject=Inquiry%20from%20Portfolio&body=ជំរាបសួរ%20ធើរព%2C" class="protocol-link" title="ចុចដើម្បីបើកកម្មវិធី Email ផ្ញើសារភ្លាមៗ">
+                                    chham.theurp@example.edu.kh
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Telephone Link for Direct Dial on Mobile -->
+                        <div class="contact-link-row">
+                            <span class="icon">📱</span>
+                            <div class="details">
+                                <strong>ទូរស័ព្ទផ្ទាល់ (Tel Protocol)៖</strong><br>
+                                <a href="tel:+85593942702" class="protocol-link" title="ចុចដើម្បីហៅទូរស័ព្ទចេញភ្លាមៗលើទូរស័ព្ទដៃ">
+                                    (+855) 93 942 702
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Physical Location -->
+                        <div class="contact-link-row">
+                            <span class="icon">📍</span>
+                            <div class="details">
+                                <strong>ទីតាំងការិយាល័យសិក្សា៖</strong><br>
+                                សាកលវិទ្យាល័យ អន្តរជាតិ សាខាខេត្តសៀមរាប
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed via <iframe> -->
+                <div class="contact-map-card">
+                    <h3>📍 ផែនទីទីតាំងជាក់ស្តែង (Google Maps Embed)</h3>
+                    <div class="map-iframe-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d970.3930975530076!2d103.84150823266772!3d13.376844116089416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3110176ad9a12267%3A0x843cf8b13ad6de0a!2z4Z6f4Z624Z6A4Z6b4Z6c4Z634Z6R4Z-S4Z6Z4Z624Z6b4Z-Q4Z6ZIOGeouGek-GfkuGej-GemuGeh-GetuGej-GetyDhnoHhn4Hhno_hn5Lhno_hnp_hn4DhnpjhnprhnrbhnpQgLSBJbnRlcm5hdGlvbmFsIFVuaXZlcnNpdHkgU2llbSBSZWFw!5e0!3m2!1sen!2skh!4v1795008315003!5m2!1sen!2skh" 
+                    width="600" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ប៊ូតុងត្រឡប់ទៅលើគេបង្អស់ (Back to Top Internal Anchor) -->
+        <div class="back-to-top-wrapper">
+            <a href="#top" class="btn-back-to-top" title="ត្រឡប់ទៅផ្នែកខាងលើគេបង្អស់នៃទំព័រ">
+                ▲ ត្រឡប់ទៅលើគេបង្អស់ (Back to Top)
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ====================================================================== -->
+    <!-- ផ្នែកបាតទំព័រ (PAGE FOOTER)                                             -->
+    <!-- ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>
+                រក្សាសិទ្ធិគ្រប់យ៉ាង © ២០២៦ ឆាម ធឿប | បង្កើតឡើងសម្រាប់មុខវិជ្ជា Web Design ឆ្នាំទី ៣ (ជំពូកទី ៦)
+            </p>
+            <p class="footer-sub">
+                បច្ចេកវិទ្យា៖ HTML5 Hyperlinks, Responsive Images, Audio, Video, និង Secure iFrames
+            </p>
+        </div>
+    </footer>
+
+    <!-- ====================================================================== -->
+    <!-- ផ្ទាំង MODAL សម្រាប់បង្ហាញកូដដើម និងការត្រួតពិនិត្យ (MODAL)             -->
+    <!-- ====================================================================== -->
+    <div id="modal-source" class="modal-overlay" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>កូដ HTML5 ដើមនៃទំព័រនេះ (Raw HTML Source Code)</h3>
+                <button type="button" class="btn-close-modal" aria-label="Close Modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-help">
+                    កូដ HTML5 ស្តង់ដារដែលបង្ហាញពីការប្រើប្រាស់ <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, និង <code>&lt;iframe&gt;</code>៖
+                </p>
+                <pre class="code-viewer"><code id="code-content"></code></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btn-copy-code" class="btn-secondary">📋 ចម្លងកូដ (Copy Code)</button>
+                <button type="button" class="btn-primary btn-close-modal">យល់ព្រម (Close)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Controller -->
+    <script src="js/app.js"></script>
+</body>
+</html>

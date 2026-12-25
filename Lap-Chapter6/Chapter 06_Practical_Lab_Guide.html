@@ -1,0 +1,3439 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>កិច្ចការអនុវត្តបន្ទប់ពិសោធន៍ ជំពូកទី 06៖ ការបង្កើតទំព័រដើមផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន (Create a Personal Portfolio Homepage)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Siemreap&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     Master Responsive & Modern Lab Practice Styling
+     ========================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --font-body: 'Kantumruy Pro', 'Khmer OS Siemreap', 'Siemreap', system-ui, -apple-system, sans-serif;
+    --font-code: 'Fira Code', Consolas, Monaco, monospace;
+    --color-primary: #0F172A;
+    --color-navy: #1E3A8A;
+    --color-blue: #0284C7;
+    --color-blue-dark: #0369A1;
+    --color-muted: #64748B;
+    --color-bg: #F8FAFC;
+    --color-card: #FFFFFF;
+    --color-border: #E2E8F0;
+    --color-border-dark: #CBD5E1;
+    --color-code-bg: #0F172A;
+    --color-code-text: #F8FAFC;
+    --font-scale: 16px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--font-scale);
+    line-height: 1.75;
+    color: var(--color-primary);
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Top Utility Reader Bar */
+  .reader-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.6rem 1.25rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .toolbar-container {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+
+  .badge-tag {
+    background: #E0F2FE;
+    color: var(--color-blue-dark);
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid #BAE6FD;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-tool {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border-dark);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn-tool:hover {
+    background: #F1F5F9;
+    border-color: #94A3B8;
+  }
+
+  /* Main Document Container */
+  .document-wrapper {
+    flex: 1;
+    padding: 1.75rem 0.75rem 3.5rem 0.75rem;
+    width: 100%;
+  }
+
+  .page-container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    padding: 2.75rem 2.5rem;
+    transition: padding 0.3s ease;
+  }
+
+  /* Header Card */
+  .doc-header-card {
+    background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+    border: 1px solid #BAE6FD;
+    border-left: 6px solid var(--color-blue);
+    border-radius: 12px;
+    padding: 1.6rem 1.85rem;
+    margin-bottom: 2.25rem;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
+  }
+
+  .doc-header-card .module-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-blue-dark);
+    background: #FFFFFF;
+    border: 1px solid #BAE6FD;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .doc-header-card .chapter-main-title {
+    font-size: clamp(1.3rem, 3.8vw, 1.75rem);
+    color: #0F172A;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 0.4rem 0;
+  }
+
+  .doc-header-card .chapter-sub-title {
+    font-size: 1.05rem;
+    color: #334155;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  /* Typography */
+  h2.section-heading {
+    font-size: 1.3rem;
+    color: var(--color-navy);
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 2px solid #E0F2FE;
+    padding-bottom: 0.45rem;
+  }
+
+  h3.step-heading {
+    font-size: 1.15rem;
+    color: #0F172A;
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin: 1.25rem 0;
+    border-left: 4px solid;
+    font-size: 0.95rem;
+  }
+
+  .callout-info {
+    background-color: #F0F9FF;
+    border-color: #0284C7;
+    color: #0369A1;
+  }
+
+  .callout-tip {
+    background-color: #F0FDF4;
+    border-color: #16A34A;
+    color: #15803D;
+  }
+
+  .callout-warning {
+    background-color: #FFFBEB;
+    border-color: #F59E0B;
+    color: #B45309;
+  }
+
+  /* Directory Tree */
+  .folder-tree {
+    background-color: #F8FAFC;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 1rem 0 1.5rem 0;
+    color: #1E293B;
+  }
+
+  /* Step Cards */
+  .step-card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .step-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .step-badge {
+    background: linear-gradient(135deg, #0284C7, #0369A1);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Code Block & Header Bar */
+  .code-block-container {
+    margin: 1.25rem 0 0.5rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    background: var(--color-code-bg);
+  }
+
+  .code-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1E293B;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #334155;
+  }
+
+  .code-file-name {
+    font-family: var(--font-code);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #94A3B8;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-copy {
+    background: #334155;
+    border: 1px solid #475569;
+    color: #F8FAFC;
+    padding: 0.3rem 0.75rem;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .btn-copy:hover {
+    background: #0284C7;
+    border-color: #38BDF8;
+    color: #FFFFFF;
+  }
+
+  .btn-copy.copied {
+    background: #10B981 !important;
+    border-color: #34D399 !important;
+    color: #FFFFFF !important;
+  }
+
+  pre.code-view {
+    font-family: var(--font-code);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    background-color: var(--color-code-bg);
+    color: var(--color-code-text);
+    padding: 1.15rem 1.25rem;
+    margin: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: pre;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+
+  /* Tabbed Files View in Step 5 */
+  .tab-nav {
+    display: flex;
+    gap: 0.4rem;
+    border-bottom: 2px solid var(--color-border);
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: #F1F5F9;
+    border: 1px solid var(--color-border);
+    border-bottom: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px 8px 0 0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover {
+    background: #E2E8F0;
+    color: #0F172A;
+  }
+
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--color-blue);
+    border-color: var(--color-border);
+    border-bottom: 2px solid #FFFFFF;
+    margin-bottom: -2px;
+  }
+
+  .tab-pane {
+    display: none;
+  }
+
+  .tab-pane.active {
+    display: block;
+  }
+
+  /* Responsive Table Wrapper */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.25rem 0;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+  }
+
+  table.rubric-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  table.rubric-table th, table.rubric-table td {
+    border: 1px solid #E2E8F0;
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+  }
+
+  table.rubric-table th {
+    background-color: #F8FAFC;
+    font-weight: 700;
+    color: var(--color-navy);
+    text-align: center;
+  }
+
+  table.rubric-table tbody tr:nth-child(even) {
+    background-color: #F8FAFC;
+  }
+
+  /* Toast Notification */
+  .toast-notification {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 0.8rem 1.4rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+
+  .toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile Media Queries */
+  @media screen and (max-width: 768px) {
+    :root {
+      --font-scale: 15px;
+    }
+    .document-wrapper {
+      padding: 0.75rem 0.35rem 2rem 0.35rem;
+    }
+    .page-container {
+      padding: 1.35rem 1rem !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+      border-left: none !important;
+      border-right: none !important;
+    }
+    .doc-header-card {
+      padding: 1.2rem 1.1rem !important;
+      border-radius: 8px !important;
+    }
+    .step-card {
+      padding: 1.15rem 1rem !important;
+    }
+    pre.code-view {
+      font-size: 0.82rem !important;
+      padding: 0.85rem 0.95rem !important;
+      max-height: 380px !important;
+    }
+  }
+
+  /* Print Stylesheet */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 2cm 1.5cm;
+    }
+    .reader-toolbar, .btn-copy, .toast-notification, .no-print {
+      display: none !important;
+    }
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-size: 11pt !important;
+    }
+    .page-container {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+    pre.code-view {
+      background: #F8FAFC !important;
+      color: #000000 !important;
+      border: 1px solid #CCCCCC !important;
+      white-space: pre-wrap !important;
+      max-height: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Interactive Reader Utility Bar -->
+<div class="reader-toolbar no-print">
+  <div class="toolbar-container">
+    <div class="toolbar-brand">
+      <span class="badge-tag">Web Design (Year 3)</span>
+      <span>មន្ទីរពិសោធន៍អនុវត្ត (Lab Practice Guide)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn-tool" onclick="changeFontSize(-1)" title="បន្ថយទំហំអក្សរ">A-</button>
+      <button class="btn-tool" onclick="changeFontSize(1)" title="ពង្រីកទំហំអក្សរ">A+</button>
+      <button class="btn-tool" onclick="window.print()" title="បោះពុម្ព ឬរក្សាទុកជា PDF">🖨️ បោះពុម្ព / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main Reader Document -->
+<div class="document-wrapper">
+  <div class="page-container">
+
+    <!-- Document Header Card (Zero University Mentions) -->
+    <div class="doc-header-card">
+      <div class="module-badge">ម៉ូឌុល 02៖ HTML5 (HTML5 Fundamentals)</div>
+      <h1 class="chapter-main-title">ជំពូកទី 06 • កិច្ចការអនុវត្តជាក់ស្តែង (Lab Practice)</h1>
+      <div class="chapter-sub-title">ការអនុវត្ត៖ ការបង្កើតទំព័រដើមផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន (Create a Personal Portfolio Homepage)</div>
+    </div>
+
+    <!-- Section 1: Overview & Objectives -->
+    <h2 class="section-heading">១. ព័ត៌មានទូទៅ និងគោលបំណង (Lab Overview & Objectives)</h2>
+    <p>
+      កិច្ចការអនុវត្តបន្ទប់ពិសោធន៍នៃជំពូកទី 06 នេះ ត្រូវបានរៀបចំឡើងដើម្បីផ្ដល់ឱ្យនិស្សិតនូវជំនាញជាក់ស្ដែងក្នុងការសរសេរកូដ <strong>ការបង្កើតទំព័រដើមផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន (Create a Personal Portfolio Homepage)</strong> ដោយអនុលោមតាមបទដ្ឋានឧស្សាហកម្មវេបទំនើប W3C និង UI/UX Best Practices។
+    </p>
+
+    <div class="callout callout-info">
+      <strong>🎯 គោលបំណងចម្បងនៃការអនុវត្ត៖</strong>
+      <ul style="margin: 0.5rem 0 0 1.25rem;">
+        <li>ស្វែងយល់ និងអនុវត្តជាក់ស្ដែងលើរចនាសម្ព័ន្ធកូដ៖ Anchor Tag, Images, Audio, Video, Iframe</li>
+        <li>សរសេរកូដស្អាត (Clean Code) មានសណ្តាប់ធ្នាប់ និងឆ្លងកាត់ការផ្ទៀងផ្ទាត់ W3C Validator</li>
+        <li>ធានាភាពស៊ីសង្វាក់គ្នានៃការបង្ហាញលើ Mobile និង Desktop (Responsive Design)</li>
+      </ul>
+    </div>
+
+    <!-- Section 2: Directory Structure -->
+    <h2 class="section-heading">២. រចនាសម្ព័ន្ធ Folder និងឯកសារគម្រោង (Project Directory Structure)</h2>
+    <p>និស្សិតត្រូវបង្កើត Folder គម្រោងថ្មីមួយនៅលើកុំព្យូទ័រ (ឧទាហរណ៍៖ <code>lab-chapter-06/</code>) ដោយរៀបចំរចនាសម្ព័ន្ធឯកសារដូចខាងក្រោម៖</p>
+
+    <div class="folder-tree">lab-chapter-06/
+├── index.html            # ឯកសារ HTML មេសម្រាប់រចនាសម្ព័ន្ធទំព័រ
+├── css/
+│   └── style.css         # ឯកសារ CSS សម្រាប់កំណត់ Style, Tokens និង Responsive Rules
+├── js/
+│   └── app.js           # ឯកសារ JavaScript សម្រាប់មុខងារអន្តរកម្ម
+└── images/               # Folder ផ្ទុករូបភាពគម្រោង</div>
+
+    <!-- Section 3: Step-by-Step Hands-on Practice with FULL CODE -->
+    <h2 class="section-heading">៣. ជំហានអនុវត្តជាក់ស្តែងមួយជំហានម្តងៗ (Step-by-Step with Full Code)</h2>
+    <p>សូមអនុវត្តតាមលំដាប់លំដោយនៃជំហានទាំង ៥ ខាងក្រោម ដោយចម្លង ឬវាយបញ្ចូលកូដទៅតាមឯកសារនីមួយៗ៖</p>
+
+    <!-- STEP 1 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">ជំហានទី ១</span>
+        <h3 class="step-heading">ការរៀបចំគ្រោងឆ្អឹង HTML5 ដំបូង (Initial Boilerplate & Skeleton)</h3>
+      </div>
+      <p>
+        បង្កើតឯកសារ <code>index.html</code> រួចសរសេរគ្រោងឆ្អឹង HTML5 ស្តង់ដារ ដោយរួមបញ្ចូល <code>&lt;meta charset="UTF-8"&gt;</code>, <code>&lt;meta name="viewport"&gt;</code>, ការភ្ជាប់ទៅកាន់ Google Fonts (Kantumruy Pro, Siemreap, Fira Code) និងការភ្ជាប់ឯកសារ <code>css/style.css</code>៖
+      </p>
+
+      <div class="code-block-container">
+        <div class="code-header-bar">
+          <span class="code-file-name">📄 index.html (គ្រោងឆ្អឹងដំបូង)</span>
+          <button class="btn-copy" onclick="copyCode(this, 'code-step-1')">📋 ចម្លងកូដ (Copy)</button>
+        </div>
+        <pre class="code-view" id="code-step-1"><code>&lt;!DOCTYPE html&gt;
+&lt;!-- ========================================================================== --&gt;
+&lt;!-- មុខវិជ្ជា៖ ការរចនាគេហទំព័រ (Web Design — Bachelor Year 3)                  --&gt;
+&lt;!-- ម៉ូឌុល ០២៖ HTML5 | ជំពូកទី ៦៖ តំណភ្ជាប់ រូបភាព និងពហុព័ត៌មាន                  --&gt;
+&lt;!-- គម្រោងអនុវត្ត៖ គេហទំព័រផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន (Personal Portfolio Homepage)   --&gt;
+&lt;!-- ========================================================================== --&gt;
+&lt;html lang=&quot;km&quot; dir=&quot;ltr&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;គេហទំព័រផលប័ត្រស្នាដៃផ្ទាល់ខ្លួនរបស់ សុខ វិបុល — Frontend Web Developer និងនិស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ&quot;&gt;
+    &lt;meta name=&quot;keywords&quot; content=&quot;Portfolio, HTML5 Links, Images, Audio, Video, iframe, Web Design, Sok Vibol, Cambodia&quot;&gt;
+    &lt;meta name=&quot;author&quot; content=&quot;សុខ វិបុល (Sok Vibol)&quot;&gt;
+
+    &lt;title&gt;ផលប័ត្រស្នាដៃ | សុខ វិបុល (Sok Vibol) - Web Developer Portfolio&lt;/title&gt;
+
+    &lt;!-- Google Fonts --&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;family=Siemreap&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+    &lt;!-- Stylesheet --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header class=&quot;main-header&quot;&gt;
+    &lt;div class=&quot;header-container&quot;&gt;
+      &lt;h1&gt;ការបង្កើតទំព័រដើមផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន&lt;/h1&gt;
+      &lt;p&gt;តំណភ្ជាប់ រូបភាព និងពហុព័ត៌មាន&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- ==================== MAIN CONTENT CONTAINER ==================== --&gt;
+  &lt;main class=&quot;main-content&quot; id=&quot;main-content&quot;&gt;
+    &lt;!-- សមាសភាគសំខាន់ៗនៃមេរៀននឹងត្រូវបានបន្ថែមក្នុង ជំហានទី ២ (Core content will be added in Step 2) --&gt;
+    &lt;div class=&quot;container placeholder-box&quot;&gt;
+      &lt;p&gt;សូមស្វាគមន៍មកកាន់កិច្ចការអនុវត្តបន្ទប់ពិសោធន៍៖ ការបង្កើតទំព័រដើមផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន!&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+
+&lt;footer class=&quot;site-footer&quot;&gt;
+        &lt;div class=&quot;container footer-content&quot;&gt;
+            &lt;p&gt;
+                រក្សាសិទ្ធិគ្រប់យ៉ាង © ២០២៦ សុខ វិបុល | បង្កើតឡើងសម្រាប់មុខវិជ្ជា Web Design ឆ្នាំទី ៣ (ជំពូកទី ៦)
+            &lt;/p&gt;
+            &lt;p class=&quot;footer-sub&quot;&gt;
+                បច្ចេកវិទ្យា៖ HTML5 Hyperlinks, Responsive Images, Audio, Video, និង Secure iFrames
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+  &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">ជំហានទី ២</span>
+        <h3 class="step-heading">ការសាងសង់សមាសភាគ HTML ស្នូលនៃមេរៀន (Core Semantic Components)</h3>
+      </div>
+      <p>
+        បញ្ចូលកូដសមាសភាគស្នូលនៃមេរៀនខាងក្រោមនេះទៅក្នុងផ្នែក <code>&lt;main class="main-content"&gt;</code> នៃឯកសារ <code>index.html</code> ដោយជំនួសកន្លែង placeholder៖
+      </p>
+
+      <div class="code-block-container">
+        <div class="code-header-bar">
+          <span class="code-file-name">📄 index.html (ផ្នែក &lt;main&gt; Core Components)</span>
+          <button class="btn-copy" onclick="copyCode(this, 'code-step-2')">📋 ចម្លងកូដ (Copy)</button>
+        </div>
+        <pre class="code-view" id="code-step-2"><code>&lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែក HERO BANNER                                                   --&gt;
+        &lt;!-- បង្ហាញរូបភាព Profile ដោយប្រើ &lt;img&gt; ជាមួយ width, height, alt        --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;hero&quot; class=&quot;hero-section&quot;&gt;
+            &lt;div class=&quot;hero-grid&quot;&gt;
+                &lt;div class=&quot;hero-image-wrapper&quot;&gt;
+                    &lt;!-- ស្លាករូបភាព &lt;img&gt; ពេញលេញតាមស្តង់ដារ W3C --&gt;
+                    &lt;img src=&quot;images/avatar.svg&quot; 
+                         alt=&quot;រូបថតផ្លូវការរបស់ សុខ វិបុល និស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ និង Frontend Developer&quot; 
+                         width=&quot;180&quot; 
+                         height=&quot;180&quot; 
+                         class=&quot;profile-avatar&quot;
+                         loading=&quot;eager&quot;&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;hero-content&quot;&gt;
+                    &lt;span class=&quot;badge-tag&quot;&gt;Frontend Web Developer&lt;/span&gt;
+                    &lt;h1 class=&quot;hero-title&quot;&gt;សុខ វិបុល (Sok Vibol)&lt;/h1&gt;
+                    &lt;p class=&quot;hero-subtitle&quot;&gt;
+                        ស្វាគមន៍មកកាន់គេហទំព័រផលប័ត្រស្នាដៃ! ខ្ញុំជានិស្សិតឆ្នាំទី ៣ ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ នៃវិទ្យាស្ថានបច្ចេកវិទ្យាឌីជីថល ដែលផ្តោតលើការកសាងគេហទំព័រទំនើប លឿន និងស្របតាមស្តង់ដារអន្តរជាតិ W3C។
+                    &lt;/p&gt;
+                    &lt;div class=&quot;hero-actions&quot;&gt;
+                        &lt;!-- តំណភ្ជាប់ផ្ទៃក្នុងទំព័រ (Internal Jump Links) --&gt;
+                        &lt;a href=&quot;#portfolio&quot; class=&quot;btn btn-primary&quot;&gt;📁 មើលស្នាដៃគម្រោង&lt;/a&gt;
+                        &lt;a href=&quot;#contact&quot; class=&quot;btn btn-secondary&quot;&gt;✉️ ទំនាក់ទំនងមកខ្ញុំ&lt;/a&gt;
+                        &lt;!-- តំណភ្ជាប់ទាញយកឯកសារ Relative URL --&gt;
+                        &lt;a href=&quot;#about&quot; class=&quot;btn btn-outline&quot;&gt;📄 ប្រវត្តិរូបសង្ខេប&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ១៖ អំពីខ្ញុំ (ABOUT SECTION)                                  --&gt;
+        &lt;!-- បង្ហាញ Relative Links និងរូបភាពពន្យល់បច្ចេកទេស                         --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;about&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;១. អំពីខ្ញុំ និងគោលការណ៍ការងារ (About Me)&lt;/h2&gt;
+            &lt;div class=&quot;about-card&quot;&gt;
+                &lt;p&gt;
+                    នៅក្នុងការអភិវឌ្ឍគេហទំព័រទំនើប ខ្ញុំតែងតែប្រកាន់ខ្ជាប់នូវគោលការណ៍ស្នូលចំនួន ៣៖
+                &lt;/p&gt;
+                &lt;!-- បញ្ជីលក្ខណៈពិសេសសុទ្ធ (Pure Bullet List) គ្មានលេខរៀងឡើយ --&gt;
+                &lt;ul class=&quot;bullet-list&quot;&gt;
+                    &lt;li&gt;&lt;strong&gt;រចនាសម្ព័ន្ធកូដច្បាស់លាស់ (Semantic Structure)៖&lt;/strong&gt; ប្រើប្រាស់ស្លាក HTML5 ត្រឹមត្រូវតាមអត្ថន័យ ដើម្បីបង្កើន SEO និង Accessibility សម្រាប់ Screen Readers។&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;ប្រសិទ្ធភាពរូបភាព (Image Optimization)៖&lt;/strong&gt; កំណត់ទំហំ &lt;code&gt;width&lt;/code&gt; និង &lt;code&gt;height&lt;/code&gt; ច្បាស់លាស់ ដើម្បីជៀសវាងបញ្ហាទំព័ររលាក់ (Cumulative Layout Shift - CLS) និងប្រើប្រាស់ &lt;code&gt;loading=&quot;lazy&quot;&lt;/code&gt; ដើម្បីសន្សំសំចៃ Bandwidth។&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;សន្តិសុខនៃតំណភ្ជាប់ (Link Security)៖&lt;/strong&gt; រាល់ External Links ទាំងអស់ដែលបើកក្នុង &lt;code&gt;target=&quot;_blank&quot;&lt;/code&gt; ត្រូវតែភ្ជាប់ជាមួយ &lt;code&gt;rel=&quot;noopener noreferrer&quot;&lt;/code&gt; ជាដាច់ខាត ដើម្បីការពារការវាយប្រហារបែប Tabnabbing។&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ២៖ ស្នាដៃគម្រោង (PORTFOLIO GALLERY)                           --&gt;
+        &lt;!-- បង្ហាញរូបភាព Project Cards, loading=&quot;lazy&quot;, External &amp; Absolute URLs --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;portfolio&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;២. ស្នាដៃគម្រោងដែលបានបង្កើត (Portfolio Projects)&lt;/h2&gt;
+            &lt;p class=&quot;section-desc&quot;&gt;
+                ខាងក្រោមនេះជាគម្រោងជាក់ស្តែងដែលបានបង្កើតឡើង ដោយប្រើប្រាស់បច្ចេកវិទ្យា HTML5, CSS3, និង JavaScript៖
+            &lt;/p&gt;
+
+            &lt;div class=&quot;portfolio-grid&quot;&gt;
+                &lt;!-- Project Card 1 --&gt;
+                &lt;article class=&quot;project-card&quot;&gt;
+                    &lt;div class=&quot;card-thumb&quot;&gt;
+                        &lt;img src=&quot;images/project1.svg&quot; 
+                             alt=&quot;ផ្ទាំងបង្ហាញគំរូនៃគេហទំព័រព័ត៌មាននិស្សិតវិទ្យាស្ថាន Academy Portal&quot; 
+                             width=&quot;600&quot; 
+                             height=&quot;360&quot; 
+                             class=&quot;card-img&quot; 
+                             loading=&quot;lazy&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;card-body&quot;&gt;
+                        &lt;span class=&quot;card-category&quot;&gt;Web Application&lt;/span&gt;
+                        &lt;h3 class=&quot;card-title&quot;&gt;គេហទំព័រព័ត៌មាននិស្សិត (Academy Portal)&lt;/h3&gt;
+                        &lt;p class=&quot;card-text&quot;&gt;
+                            ប្រព័ន្ធគ្រប់គ្រង និងបង្ហាញកាលវិភាគសិក្សា លទ្ធផលប្រឡង និងព្រឹត្តិការណ៍និស្សិត។ រៀបចំឡើងដោយប្រើប្រាស់ Semantic HTML5 និង CSS Grid។
+                        &lt;/p&gt;
+                        &lt;div class=&quot;card-links&quot;&gt;
+                            &lt;!-- External Absolute URL with security attributes --&gt;
+                            &lt;a href=&quot;https://example.com/demo1&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-external&quot; title=&quot;បើកមើល Live Demo លើគេហទំព័រក្រៅ&quot;&gt;
+                                🚀 Live Demo ↗
+                            &lt;/a&gt;
+                            &lt;a href=&quot;https://github.com/example/university-portal&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-github&quot; title=&quot;បើកមើល Source Code លើ GitHub&quot;&gt;
+                                📂 Source Code ↗
+                            &lt;/a&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/article&gt;
+
+                &lt;!-- Project Card 2 --&gt;
+                &lt;article class=&quot;project-card&quot;&gt;
+                    &lt;div class=&quot;card-thumb&quot;&gt;
+                        &lt;img src=&quot;images/project2.svg&quot; 
+                             alt=&quot;ផ្ទាំងបង្ហាញគំរូនៃគេហទំព័រទេសចរណ៍ធម្មជាតិកម្ពុជា Eco-Cambodia&quot; 
+                             width=&quot;600&quot; 
+                             height=&quot;360&quot; 
+                             class=&quot;card-img&quot; 
+                             loading=&quot;lazy&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;card-body&quot;&gt;
+                        &lt;span class=&quot;card-category&quot;&gt;UI/UX &amp; Frontend&lt;/span&gt;
+                        &lt;h3 class=&quot;card-title&quot;&gt;ទេសចរណ៍ធម្មជាតិកម្ពុជា (Eco-Cambodia)&lt;/h3&gt;
+                        &lt;p class=&quot;card-text&quot;&gt;
+                            គេហទំព័រផ្សព្វផ្សាយតំបន់ទេសចរណ៍ធម្មជាតិ និងការការពារបរិស្ថាននៅកម្ពុជា ជាមួយការបង្កើនប្រសិទ្ធភាពរូបភាពតាមទូរស័ព្ទដៃ។
+                        &lt;/p&gt;
+                        &lt;div class=&quot;card-links&quot;&gt;
+                            &lt;a href=&quot;https://example.com/demo2&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-external&quot; title=&quot;បើកមើល Live Demo&quot;&gt;
+                                🚀 Live Demo ↗
+                            &lt;/a&gt;
+                            &lt;a href=&quot;https://github.com/example/eco-cambodia&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-github&quot; title=&quot;បើកមើល Source Code&quot;&gt;
+                                📂 Source Code ↗
+                            &lt;/a&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/article&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ៣៖ ពហុព័ត៌មាន (MULTIMEDIA: AUDIO, VIDEO &amp; EMBEDS)             --&gt;
+        &lt;!-- បង្ហាញស្លាក &lt;audio&gt;, &lt;video&gt;, និង &lt;iframe&gt;                           --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;multimedia&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;៣. ពហុព័ត៌មានក្នុងគេហទំព័រ (Multimedia &amp; Embeds)&lt;/h2&gt;
+            &lt;p class=&quot;section-desc&quot;&gt;
+                បង្ហាញការប្រើប្រាស់ Native HTML5 Media Tags និងការបង្កប់មាតិកាខាងក្រៅ (Embedded Content)៖
+            &lt;/p&gt;
+
+            &lt;div class=&quot;media-layout-grid&quot;&gt;
+                &lt;!-- Video Box --&gt;
+                &lt;div class=&quot;media-box video-box&quot;&gt;
+                    &lt;h3 class=&quot;media-title&quot;&gt;🎥 វីដេអូបទបង្ហាញគម្រោង (Native HTML5 &amp;lt;video&amp;gt;)&lt;/h3&gt;
+                    &lt;p class=&quot;media-desc&quot;&gt;
+                        ដំណើរការផ្ទាល់ក្នុង Browser តាមរយៈស្លាក &lt;code&gt;&amp;lt;video&amp;gt;&lt;/code&gt; ដោយមិនចាំបាច់ប្រើ Plugin ខាងក្រៅ និងមានភ្ជាប់ Poster Image៖
+                    &lt;/p&gt;
+                    &lt;div class=&quot;video-container&quot;&gt;
+                        &lt;video controls 
+                               poster=&quot;images/video-poster.svg&quot; 
+                               width=&quot;100%&quot; 
+                               preload=&quot;metadata&quot;
+                               class=&quot;native-video-player&quot;&gt;
+                            &lt;source src=&quot;media/demo-video.mp4&quot; type=&quot;video/mp4&quot;&gt;
+                            &lt;source src=&quot;media/demo-video.webm&quot; type=&quot;video/webm&quot;&gt;
+                            &lt;p&gt;
+                                កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការចាក់វីដេអូ HTML5 ឡើយ។ សូមទាញយកវីដេអូតាមរយៈ &lt;a href=&quot;media/demo-video.mp4&quot;&gt;តំណភ្ជាប់នេះ&lt;/a&gt;។
+                            &lt;/p&gt;
+                        &lt;/video&gt;
+                    &lt;/div&gt;
+                    &lt;span class=&quot;media-tag-hint&quot;&gt;Syntax: &amp;lt;video controls poster=&quot;...&quot;&amp;gt; &amp;lt;source src=&quot;...&quot; type=&quot;video/mp4&quot;&amp;gt; &amp;lt;/video&amp;gt;&lt;/span&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Audio Box --&gt;
+                &lt;div class=&quot;media-box audio-box&quot;&gt;
+                    &lt;h3 class=&quot;media-title&quot;&gt;🎵 សំឡេងបទបង្ហាញសង្ខេប (Native HTML5 &amp;lt;audio&amp;gt;)&lt;/h3&gt;
+                    &lt;p class=&quot;media-desc&quot;&gt;
+                        ចាក់សំឡេងពន្យល់សង្ខេបអំពីគម្រោងតាមរយៈស្លាក &lt;code&gt;&amp;lt;audio&amp;gt;&lt;/code&gt;៖
+                    &lt;/p&gt;
+                    &lt;div class=&quot;audio-container&quot;&gt;
+                        &lt;audio controls preload=&quot;none&quot; class=&quot;native-audio-player&quot;&gt;
+                            &lt;source src=&quot;media/podcast-intro.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+                            &lt;source src=&quot;media/podcast-intro.ogg&quot; type=&quot;audio/ogg&quot;&gt;
+                            &lt;p&gt;Browser របស់អ្នកមិនគាំទ្រ HTML5 Audio ឡើយ។&lt;/p&gt;
+                        &lt;/audio&gt;
+                    &lt;/div&gt;
+                    &lt;span class=&quot;media-tag-hint&quot;&gt;Syntax: &amp;lt;audio controls&amp;gt; &amp;lt;source src=&quot;...&quot; type=&quot;audio/mpeg&quot;&amp;gt; &amp;lt;/audio&amp;gt;&lt;/span&gt;
+
+                    &lt;!-- YouTube Embed Wrapper --&gt;
+                    &lt;div class=&quot;youtube-embed-section&quot;&gt;
+                        &lt;h4 class=&quot;sub-media-title&quot;&gt;📺 វីដេអូបង្កប់ពី YouTube (&amp;lt;iframe&amp;gt;)&lt;/h4&gt;
+                        &lt;div class=&quot;responsive-iframe-wrapper&quot;&gt;
+                            &lt;!-- YouTube Embed with Sandbox and Security flags --&gt;
+                            &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ&quot; 
+                                    title=&quot;វីដេអូបង្រៀនបង្កើតគេហទំព័រ HTML5&quot; 
+                                    loading=&quot;lazy&quot; 
+                                    allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; 
+                                    allowfullscreen&gt;
+                            &lt;/iframe&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ៤៖ ព័ត៌មានទំនាក់ទំនង (CONTACT, MAILTO, TEL &amp; MAP IFRAME)       --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;contact&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;៤. ព័ត៌មានទំនាក់ទំនងផ្លូវការ (Contact &amp; Location)&lt;/h2&gt;
+
+            &lt;div class=&quot;contact-grid&quot;&gt;
+                &lt;div class=&quot;contact-info-card&quot;&gt;
+                    &lt;h3&gt;ទាក់ទងខ្ញុំបាទផ្ទាល់&lt;/h3&gt;
+                    &lt;p&gt;
+                        លោកអ្នកអាចធ្វើការទាក់ទងមកខ្ញុំបាទសម្រាប់ការងារ គម្រោងសហការ ឬការពិគ្រោះយោបល់បច្ចេកវិទ្យា៖
+                    &lt;/p&gt;
+
+                    &lt;div class=&quot;contact-links-list&quot;&gt;
+                        &lt;!-- Email Link with Subject &amp; Body parameters --&gt;
+                        &lt;div class=&quot;contact-link-row&quot;&gt;
+                            &lt;span class=&quot;icon&quot;&gt;📧&lt;/span&gt;
+                            &lt;div class=&quot;details&quot;&gt;
+                                &lt;strong&gt;ផ្ញើសារអ៊ីមែល (Mailto Protocol)៖&lt;/strong&gt;&lt;br&gt;
+                                &lt;a href=&quot;mailto:sok.vibol.dev@example.edu.kh?subject=Inquiry%20from%20Portfolio&amp;body=ជំរាបសួរ%20វិបុល%2C&quot; class=&quot;protocol-link&quot; title=&quot;ចុចដើម្បីបើកកម្មវិធី Email ផ្ញើសារភ្លាមៗ&quot;&gt;
+                                    sok.vibol.dev@example.edu.kh
+                                &lt;/a&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+
+                        &lt;!-- Telephone Link for Direct Dial on Mobile --&gt;
+                        &lt;div class=&quot;contact-link-row&quot;&gt;
+                            &lt;span class=&quot;icon&quot;&gt;📱&lt;/span&gt;
+                            &lt;div class=&quot;details&quot;&gt;
+                                &lt;strong&gt;ទូរស័ព្ទផ្ទាល់ (Tel Protocol)៖&lt;/strong&gt;&lt;br&gt;
+                                &lt;a href=&quot;tel:+85512345678&quot; class=&quot;protocol-link&quot; title=&quot;ចុចដើម្បីហៅទូរស័ព្ទចេញភ្លាមៗលើទូរស័ព្ទដៃ&quot;&gt;
+                                    (+855) 12 345 678
+                                &lt;/a&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+
+                        &lt;!-- Physical Location --&gt;
+                        &lt;div class=&quot;contact-link-row&quot;&gt;
+                            &lt;span class=&quot;icon&quot;&gt;📍&lt;/span&gt;
+                            &lt;div class=&quot;details&quot;&gt;
+                                &lt;strong&gt;ទីតាំងការិយាល័យសិក្សា៖&lt;/strong&gt;&lt;br&gt;
+                                ដេប៉ាតឺម៉ង់វិទ្យាសាស្ត្រកុំព្យូទ័រ វិទ្យាស្ថានបច្ចេកវិទ្យាឌីជីថល រាជធានីភ្នំពេញ
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Google Maps Embed via &lt;iframe&gt; --&gt;
+                &lt;div class=&quot;contact-map-card&quot;&gt;
+                    &lt;h3&gt;📍 ផែនទីទីតាំងជាក់ស្តែង (Google Maps Embed)&lt;/h3&gt;
+                    &lt;div class=&quot;map-iframe-container&quot;&gt;
+                        &lt;iframe src=&quot;https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.770643666986!2d104.88812337583605!3d11.568291844078516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109519fe4077d69%3A0x20138e822e434660!2sRoyal%20Academy%20of%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1700000000000!5m2!1sen!2skh&quot; 
+                                width=&quot;100%&quot; 
+                                height=&quot;260&quot; 
+                                style=&quot;border:0;&quot; 
+                                allowfullscreen=&quot;&quot; 
+                                loading=&quot;lazy&quot; 
+                                referrerpolicy=&quot;no-referrer-when-downgrade&quot;
+                                title=&quot;ផែនទីវិទ្យាស្ថានបច្ចេកវិទ្យា ITC&quot;&gt;
+                        &lt;/iframe&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ប៊ូតុងត្រឡប់ទៅលើគេបង្អស់ (Back to Top Internal Anchor) --&gt;
+        &lt;div class=&quot;back-to-top-wrapper&quot;&gt;
+            &lt;a href=&quot;#top&quot; class=&quot;btn-back-to-top&quot; title=&quot;ត្រឡប់ទៅផ្នែកខាងលើគេបង្អស់នៃទំព័រ&quot;&gt;
+                ▲ ត្រឡប់ទៅលើគេបង្អស់ (Back to Top)
+            &lt;/a&gt;
+        &lt;/div&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">ជំហានទី ៣</span>
+        <h3 class="step-heading">ការកំណត់ Design Tokens និង Style មូលដ្ឋាន (CSS Tokens & Base Styling)</h3>
+      </div>
+      <p>
+        បង្កើតឯកសារ <code>css/style.css</code> រួចសរសេរកូដកំណត់ <code>:root</code> CSS Variables (Design Tokens សម្រាប់ពណ៌ ពុម្ពអក្សរ គម្លាត), Global Reset <code>*, *::before, *::after</code> និងការតុបតែងសមាសភាគនីមួយៗ៖
+      </p>
+
+      <div class="code-block-container">
+        <div class="code-header-bar">
+          <span class="code-file-name">🎨 css/style.css (Tokens & Component Styling)</span>
+          <button class="btn-copy" onclick="copyCode(this, 'code-step-3')">📋 ចម្លងកូដ (Copy)</button>
+        </div>
+        <pre class="code-view" id="code-step-3"><code>/* ==========================================================================
+   CSS Stylesheet for Chapter 06: Personal Portfolio Homepage
+   Links, Images, Audio, Video, and Embedded Content Styling
+   ========================================================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --dark: #0f172a;
+    --dark-surface: #1e293b;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #e2e8f0;
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: &#x27;Kantumruy Pro&#x27;, &#x27;Khmer OS Siemreap&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+    padding-bottom: 40px;
+}
+
+/* ==========================================================================
+   Learning Tools HUD (Sticky Top)
+   ========================================================================== */
+.hud-panel {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 8px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    border-bottom: 2px solid #38bdf8;
+}
+
+.hud-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+}
+
+.badge-chapter {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hud-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.hud-btn {
+    background: #1e293b;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hud-btn:hover {
+    background: #334155;
+    border-color: #64748b;
+}
+
+.hud-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.hud-btn.highlight {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Sticky Main Navigation Bar
+   ========================================================================== */
+.main-nav {
+    position: sticky;
+    top: 45px;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.brand-link:hover {
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-item {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+    color: var(--primary);
+}
+
+.btn-github-nav {
+    background: var(--dark);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    transition: background 0.2s ease;
+}
+
+.btn-github-nav:hover {
+    background: #334155;
+}
+
+/* ==========================================================================
+   Container &amp; General Layout
+   ========================================================================== */
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.content-section {
+    margin-top: 48px;
+    scroll-margin-top: 110px;
+}
+
+h2.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    margin-bottom: 20px;
+}
+
+/* Pure Bullet Lists */
+ul.bullet-list {
+    margin-left: 24px;
+    margin-bottom: 14px;
+}
+
+ul.bullet-list li {
+    margin-bottom: 8px;
+    text-align: justify;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    margin-top: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-grid {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+}
+
+.profile-avatar {
+    border-radius: 50%;
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.25);
+    border: 4px solid #ffffff;
+    flex-shrink: 0;
+    display: block;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.badge-tag {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+h1.hero-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    text-align: justify;
+    margin-bottom: 22px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--dark);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background: #334155;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    background: #f1f5f9;
+}
+
+/* ==========================================================================
+   About Card
+   ========================================================================== */
+.about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Portfolio Grid &amp; Project Cards
+   ========================================================================== */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .card-img {
+    transform: scale(1.03);
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-category {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+h3.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.card-text {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-align: justify;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.card-links {
+    display: flex;
+    gap: 10px;
+}
+
+.link-btn {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.link-external {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.link-external:hover {
+    background: #dbeafe;
+}
+
+.link-github {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.link-github:hover {
+    background: #e2e8f0;
+}
+
+/* ==========================================================================
+   Multimedia Section (Audio, Video, iFrames)
+   ========================================================================== */
+.media-layout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.media-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+h3.media-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.media-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.video-container {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #000000;
+    margin-bottom: 10px;
+}
+
+.native-video-player {
+    display: block;
+    max-height: 240px;
+}
+
+.audio-container {
+    margin: 12px 0 16px;
+}
+
+.native-audio-player {
+    width: 100%;
+    outline: none;
+}
+
+.media-tag-hint {
+    display: block;
+    font-family: &#x27;Consolas&#x27;, monospace;
+    font-size: 11.5px;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed var(--border-color);
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    margin-top: 10px;
+}
+
+.youtube-embed-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+h4.sub-media-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+/* Responsive 16:9 iframe wrapper */
+.responsive-iframe-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.responsive-iframe-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==========================================================================
+   Contact Section &amp; Google Maps Embed
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.contact-info-card, .contact-map-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-info-card h3, .contact-map-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.contact-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.contact-link-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13.5px;
+}
+
+.contact-link-row .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.protocol-link {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.protocol-link:hover {
+    color: var(--primary-dark);
+}
+
+.map-iframe-container {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   Back to Top Button
+   ========================================================================== */
+.back-to-top-wrapper {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.btn-back-to-top {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-back-to-top:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+    background: var(--dark);
+    color: #94a3b8;
+    padding: 24px 0;
+    margin-top: 48px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   INTERACTIVE INSPECTORS (HUD OVERLAYS)
+   ========================================================================== */
+/* Link Inspector Overlay */
+body.inspect-links a[href^=&quot;#&quot;] {
+    outline: 2px dashed #16a34a !important;
+    position: relative;
+}
+body.inspect-links a[href^=&quot;#&quot;]::after {
+    content: &#x27; [Internal #]&#x27;;
+    color: #16a34a;
+    font-size: 10px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+body.inspect-links a[href^=&quot;http&quot;] {
+    outline: 2px dashed #2563eb !important;
+    position: relative;
+}
+body.inspect-links a[href^=&quot;http&quot;]::after {
+    content: &#x27; [External ↗]&#x27;;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+body.inspect-links a[href^=&quot;mailto:&quot;],
+body.inspect-links a[href^=&quot;tel:&quot;] {
+    outline: 2px dashed #d97706 !important;
+    position: relative;
+}
+body.inspect-links a[href^=&quot;mailto:&quot;]::after { content: &#x27; [Mailto Protocol]&#x27;; color: #d97706; font-size: 10px; font-weight: bold; font-family: monospace; }
+body.inspect-links a[href^=&quot;tel:&quot;]::after { content: &#x27; [Tel Protocol]&#x27;; color: #d97706; font-size: 10px; font-weight: bold; font-family: monospace; }
+
+/* Alt Text Inspector Overlay */
+body.inspect-alt img {
+    outline: 3px solid #f59e0b !important;
+    position: relative;
+}
+
+.alt-badge-overlay {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #fef08a;
+    font-family: &#x27;Consolas&#x27;, monospace;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    z-index: 100;
+    pointer-events: none;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   Modal Dialogs
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-dialog {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 820px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.btn-close-modal {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    padding: 12px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+pre.code-viewer {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-family: &#x27;Consolas&#x27;, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #0f172a;
+    overflow-x: auto;
+    max-height: 480px;
+}
+
+/* Media Status Toast */
+.media-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0f172a;
+    color: #ffffff;
+    border-left: 4px solid #10b981;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    z-index: 2500;
+    font-size: 13.5px;
+    animation: toastSlide 0.3s ease;
+}
+
+@keyframes toastSlide {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">ជំហានទី ៤</span>
+        <h3 class="step-heading">ការរៀបចំប្លង់ Responsive និងមុខងារអន្តរកម្ម (Responsive Layout & Interactivity)</h3>
+      </div>
+      <p>
+        បន្ថែម Media Queries ទៅខាងចុងនៃឯកសារ <code>css/style.css</code> ដើម្បីធានាថាគេហទំព័របង្ហាញរូបរាងយ៉ាងស្អាតនៅលើ Tablet និង Mobile Device ព្រមទាំងបន្ថែម JavaScript ទៅក្នុង <code>js/app.js</code> សម្រាប់មុខងារអន្តរកម្ម៖
+      </p>
+
+      <div class="code-block-container">
+        <div class="code-header-bar">
+          <span class="code-file-name">📱 Responsive Media Queries & ⚡ js/app.js</span>
+          <button class="btn-copy" onclick="copyCode(this, 'code-step-4')">📋 ចម្លងកូដ (Copy)</button>
+        </div>
+        <pre class="code-view" id="code-step-4"><code>/* === 1. Responsive Media Queries (css/style.css) === */
+@media (max-width: 768px) {
+    .hero-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-actions {
+        justify-content: center;
+    }
+    .nav-links {
+        display: none;
+    }
+}
+
+/* === 2. Dynamic Interactivity Script (js/app.js) === */
+/**
+ * JavaScript Controller for Chapter 06: Personal Portfolio Homepage
+ * Provides Interactive Learning Tools for Links, Images, Audio, Video &amp; Embeds
+ */
+
+document.addEventListener(&#x27;DOMContentLoaded&#x27;, () =&gt; {
+    initLinkInspector();
+    initAltTextInspector();
+    initMediaStatusHUD();
+    initSourceCodeViewer();
+    initModalControls();
+});
+
+// ============================================================================
+// 1. Link Inspector (Toggle Highlight for Internal vs External vs Protocol)
+// ============================================================================
+function initLinkInspector() {
+    const btn = document.getElementById(&#x27;btn-toggle-links&#x27;);
+    if (!btn) return;
+
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const isActive = document.body.classList.toggle(&#x27;inspect-links&#x27;);
+        btn.classList.toggle(&#x27;active&#x27;, isActive);
+        btn.innerHTML = isActive 
+            ? &#x27;🔗 លាក់ការពិនិត្យ Links&#x27; 
+            : &#x27;🔗 ពិនិត្យតំណភ្ជាប់ (Links)&#x27;;
+    });
+}
+
+// ============================================================================
+// 2. Alt Text Inspector (Show Alt Text Badges over Images)
+// ============================================================================
+function initAltTextInspector() {
+    const btn = document.getElementById(&#x27;btn-toggle-alt&#x27;);
+    if (!btn) return;
+
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const isActive = document.body.classList.toggle(&#x27;inspect-alt&#x27;);
+        btn.classList.toggle(&#x27;active&#x27;, isActive);
+        btn.innerHTML = isActive 
+            ? &#x27;🖼️ លាក់ Alt Text Badges&#x27; 
+            : &#x27;🖼️ ពិនិត្យ Alt Text&#x27;;
+
+        // Add or remove overlay badges
+        const existingBadges = document.querySelectorAll(&#x27;.alt-badge-overlay&#x27;);
+        if (!isActive) {
+            existingBadges.forEach(b =&gt; b.remove());
+            return;
+        }
+
+        const images = document.querySelectorAll(&#x27;img&#x27;);
+        images.forEach(img =&gt; {
+            const parent = img.parentElement;
+            if (parent) {
+                parent.style.position = &#x27;relative&#x27;;
+                const badge = document.createElement(&#x27;div&#x27;);
+                badge.className = &#x27;alt-badge-overlay&#x27;;
+                const altText = img.getAttribute(&#x27;alt&#x27;) || &#x27;⚠️ គ្មាន alt attribute (No Alt)&#x27;;
+                const dim = `${img.width}x${img.height}px`;
+                badge.textContent = `alt=&quot;${altText}&quot; [${dim}]`;
+                parent.appendChild(badge);
+            }
+        });
+    });
+}
+
+// ============================================================================
+// 3. Media Status HUD (Audit Audio, Video, Images and Security)
+// ============================================================================
+function initMediaStatusHUD() {
+    const btn = document.getElementById(&#x27;btn-media-status&#x27;);
+    if (!btn) return;
+
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const imgCount = document.querySelectorAll(&#x27;img&#x27;).length;
+        const missingAlt = Array.from(document.querySelectorAll(&#x27;img&#x27;)).filter(img =&gt; !img.hasAttribute(&#x27;alt&#x27;)).length;
+        const videoCount = document.querySelectorAll(&#x27;video&#x27;).length;
+        const audioCount = document.querySelectorAll(&#x27;audio&#x27;).length;
+        const iframeCount = document.querySelectorAll(&#x27;iframe&#x27;).length;
+        const extLinks = document.querySelectorAll(&#x27;a[target=&quot;_blank&quot;]&#x27;);
+        const insecureLinks = Array.from(extLinks).filter(a =&gt; {
+            const rel = a.getAttribute(&#x27;rel&#x27;) || &#x27;&#x27;;
+            return !rel.includes(&#x27;noopener&#x27;);
+        }).length;
+
+        // Display Toast Notification
+        const toast = document.createElement(&#x27;div&#x27;);
+        toast.className = &#x27;media-toast&#x27;;
+        toast.innerHTML = `
+            &lt;strong&gt;📊 របាយការណ៍ Media &amp; Links Audit៖&lt;/strong&gt;&lt;br&gt;
+            • រូបភាពសរុប៖ ${imgCount} (ខ្វះ Alt: ${missingAlt === 0 ? &#x27;✅ គ្មាន&#x27; : &#x27;⚠️ &#x27; + missingAlt})&lt;br&gt;
+            • វីដេអូ HTML5៖ ${videoCount} | សំឡេង HTML5៖ ${audioCount}&lt;br&gt;
+            • ស្លាក iFrames៖ ${iframeCount} (YouTube &amp; Google Maps)&lt;br&gt;
+            • External Links សុវត្ថិភាព៖ ${extLinks.length - insecureLinks}/${extLinks.length} ${insecureLinks === 0 ? &#x27;✅ ជាប់ស្តង់ដា rel=&quot;noopener&quot;&#x27; : &#x27;⚠️ ខ្វះ&#x27;}
+        `;
+
+        document.body.appendChild(toast);
+        setTimeout(() =&gt; {
+            toast.remove();
+        }, 5000);
+    });
+}
+
+// ============================================================================
+// 4. Raw HTML Source Code Viewer &amp; Copy Button
+// ============================================================================
+function initSourceCodeViewer() {
+    const btnSource = document.getElementById(&#x27;btn-view-source&#x27;);
+    const modalSource = document.getElementById(&#x27;modal-source&#x27;);
+    const codeContent = document.getElementById(&#x27;code-content&#x27;);
+    const btnCopy = document.getElementById(&#x27;btn-copy-code&#x27;);
+    if (!btnSource || !modalSource || !codeContent) return;
+
+    btnSource.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const rawHtml = `&lt;!DOCTYPE html&gt;\n` + document.documentElement.outerHTML;
+        codeContent.textContent = rawHtml;
+        modalSource.hidden = false;
+    });
+
+    if (btnCopy) {
+        btnCopy.addEventListener(&#x27;click&#x27;, () =&gt; {
+            navigator.clipboard.writeText(codeContent.textContent).then(() =&gt; {
+                const originalText = btnCopy.textContent;
+                btnCopy.textContent = &#x27;✅ បានចម្លងរួចរាល់! (Copied)&#x27;;
+                setTimeout(() =&gt; {
+                    btnCopy.textContent = originalText;
+                }, 2000);
+            }).catch(err =&gt; {
+                console.error(&#x27;Clipboard copy failed:&#x27;, err);
+            });
+        });
+    }
+}
+
+// ============================================================================
+// 5. Modal Controller
+// ============================================================================
+function initModalControls() {
+    const overlays = document.querySelectorAll(&#x27;.modal-overlay&#x27;);
+    const closeButtons = document.querySelectorAll(&#x27;.btn-close-modal&#x27;);
+
+    closeButtons.forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+            overlays.forEach(modal =&gt; modal.hidden = true);
+        });
+    });
+
+    overlays.forEach(modal =&gt; {
+        modal.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+            if (e.target === modal) {
+                modal.hidden = true;
+            }
+        });
+    });
+
+    document.addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
+        if (e.key === &#x27;Escape&#x27;) {
+            overlays.forEach(modal =&gt; modal.hidden = true);
+        }
+    });
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">ជំហានទី ៥</span>
+        <h3 class="step-heading">កូដគម្រោងពេញលេញទាំងស្រុង និងការសាកល្បងដំណើរការ (Full Complete Code & Testing)</h3>
+      </div>
+      <p>
+        ខាងក្រោមនេះជាកូដពេញលេញនៃឯកសារនីមួយៗក្នុងគម្រោង។ និស្សិតអាចជ្រើសរើសផ្ទាំង (Tab) ដើម្បីចម្លងកូដឯកសារទាំងស្រុងយកទៅប្រើប្រាស់ និងសាកល្បងដំណើរការជាមួយ <strong>VS Code Live Server</strong> (Right-Click លើ <code>index.html</code> &gt; <em>Open with Live Server</em>)៖
+      </p>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(this, 'tab-html')">📄 index.html (កូដពេញលេញ)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'tab-css')">🎨 css/style.css (កូដពេញលេញ)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'tab-js')">⚡ js/app.js (កូដពេញលេញ)</button>
+      </div>
+
+      <!-- Tab HTML -->
+      <div id="tab-html" class="tab-pane active">
+        <div class="code-block-container">
+          <div class="code-header-bar">
+            <span class="code-file-name">📄 index.html (Complete Working Code)</span>
+            <button class="btn-copy" onclick="copyCode(this, 'full-code-html')">📋 ចម្លង index.html ទាំងមូល</button>
+          </div>
+          <pre class="code-view" id="full-code-html"><code>&lt;!DOCTYPE html&gt;
+&lt;!-- ========================================================================== --&gt;
+&lt;!-- មុខវិជ្ជា៖ ការរចនាគេហទំព័រ (Web Design — Bachelor Year 3)                  --&gt;
+&lt;!-- ម៉ូឌុល ០២៖ HTML5 | ជំពូកទី ៦៖ តំណភ្ជាប់ រូបភាព និងពហុព័ត៌មាន                  --&gt;
+&lt;!-- គម្រោងអនុវត្ត៖ គេហទំព័រផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន (Personal Portfolio Homepage)   --&gt;
+&lt;!-- ========================================================================== --&gt;
+&lt;html lang=&quot;km&quot; dir=&quot;ltr&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;គេហទំព័រផលប័ត្រស្នាដៃផ្ទាល់ខ្លួនរបស់ សុខ វិបុល — Frontend Web Developer និងនិស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ&quot;&gt;
+    &lt;meta name=&quot;keywords&quot; content=&quot;Portfolio, HTML5 Links, Images, Audio, Video, iframe, Web Design, Sok Vibol, Cambodia&quot;&gt;
+    &lt;meta name=&quot;author&quot; content=&quot;សុខ វិបុល (Sok Vibol)&quot;&gt;
+
+    &lt;title&gt;ផលប័ត្រស្នាដៃ | សុខ វិបុល (Sok Vibol) - Web Developer Portfolio&lt;/title&gt;
+
+    &lt;!-- Google Fonts --&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;family=Siemreap&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+    &lt;!-- Stylesheet --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body id=&quot;top&quot;&gt;
+
+    &lt;!-- ====================================================================== --&gt;
+    &lt;!-- របារឧបករណ៍ជំនួយការសិក្សាអន្តរកម្ម (Learning Tools HUD)                    --&gt;
+    &lt;!-- ====================================================================== --&gt;
+    &lt;!-- ====================================================================== --&gt;
+    &lt;!-- របាររុករកទំព័រ (MAIN STICKY NAVIGATION BAR)                             --&gt;
+    &lt;!-- បង្ហាញការប្រើប្រាស់ Internal Jump Links (#id) និង Smooth Scrolling     --&gt;
+    &lt;!-- ====================================================================== --&gt;
+    &lt;nav id=&quot;navbar&quot; class=&quot;main-nav&quot; aria-label=&quot;Main Navigation&quot;&gt;
+        &lt;div class=&quot;nav-container&quot;&gt;
+            &lt;a href=&quot;#top&quot; class=&quot;brand-link&quot; title=&quot;ត្រឡប់ទៅផ្នែកខាងលើគេបង្អស់&quot;&gt;
+                &lt;span class=&quot;brand-icon&quot;&gt;🌐&lt;/span&gt;
+                &lt;strong&gt;Sok Vibol&lt;/strong&gt; | Portfolio
+            &lt;/a&gt;
+
+            &lt;!-- បញ្ជីតំណភ្ជាប់រុករកផ្ទៃក្នុងទំព័រ (Internal Anchor Links) --&gt;
+            &lt;ul class=&quot;nav-links&quot;&gt;
+                &lt;li&gt;&lt;a href=&quot;#about&quot; class=&quot;nav-item&quot;&gt;អំពីខ្ញុំ (About)&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#portfolio&quot; class=&quot;nav-item&quot;&gt;ស្នាដៃ (Portfolio)&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#multimedia&quot; class=&quot;nav-item&quot;&gt;ពហុព័ត៌មាន (Media)&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#contact&quot; class=&quot;nav-item&quot;&gt;ទំនាក់ទំនង (Contact)&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+
+            &lt;!-- តំណភ្ជាប់ខាងក្រៅទៅកាន់ GitHub (External Link with Security Attributes) --&gt;
+            &lt;a href=&quot;https://github.com&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;btn-github-nav&quot; title=&quot;បើកមើលគណនី GitHub ក្នុង Tab ថ្មី&quot;&gt;
+                🐙 GitHub ↗
+            &lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- ប្រអប់ផ្ទុកខ្លឹមសារទាំងមូល (Main Container) --&gt;
+    &lt;main class=&quot;container&quot;&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែក HERO BANNER                                                   --&gt;
+        &lt;!-- បង្ហាញរូបភាព Profile ដោយប្រើ &lt;img&gt; ជាមួយ width, height, alt        --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;hero&quot; class=&quot;hero-section&quot;&gt;
+            &lt;div class=&quot;hero-grid&quot;&gt;
+                &lt;div class=&quot;hero-image-wrapper&quot;&gt;
+                    &lt;!-- ស្លាករូបភាព &lt;img&gt; ពេញលេញតាមស្តង់ដារ W3C --&gt;
+                    &lt;img src=&quot;images/avatar.svg&quot; 
+                         alt=&quot;រូបថតផ្លូវការរបស់ សុខ វិបុល និស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ និង Frontend Developer&quot; 
+                         width=&quot;180&quot; 
+                         height=&quot;180&quot; 
+                         class=&quot;profile-avatar&quot;
+                         loading=&quot;eager&quot;&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;hero-content&quot;&gt;
+                    &lt;span class=&quot;badge-tag&quot;&gt;Frontend Web Developer&lt;/span&gt;
+                    &lt;h1 class=&quot;hero-title&quot;&gt;សុខ វិបុល (Sok Vibol)&lt;/h1&gt;
+                    &lt;p class=&quot;hero-subtitle&quot;&gt;
+                        ស្វាគមន៍មកកាន់គេហទំព័រផលប័ត្រស្នាដៃ! ខ្ញុំជានិស្សិតឆ្នាំទី ៣ ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ នៃវិទ្យាស្ថានបច្ចេកវិទ្យាឌីជីថល ដែលផ្តោតលើការកសាងគេហទំព័រទំនើប លឿន និងស្របតាមស្តង់ដារអន្តរជាតិ W3C។
+                    &lt;/p&gt;
+                    &lt;div class=&quot;hero-actions&quot;&gt;
+                        &lt;!-- តំណភ្ជាប់ផ្ទៃក្នុងទំព័រ (Internal Jump Links) --&gt;
+                        &lt;a href=&quot;#portfolio&quot; class=&quot;btn btn-primary&quot;&gt;📁 មើលស្នាដៃគម្រោង&lt;/a&gt;
+                        &lt;a href=&quot;#contact&quot; class=&quot;btn btn-secondary&quot;&gt;✉️ ទំនាក់ទំនងមកខ្ញុំ&lt;/a&gt;
+                        &lt;!-- តំណភ្ជាប់ទាញយកឯកសារ Relative URL --&gt;
+                        &lt;a href=&quot;#about&quot; class=&quot;btn btn-outline&quot;&gt;📄 ប្រវត្តិរូបសង្ខេប&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ១៖ អំពីខ្ញុំ (ABOUT SECTION)                                  --&gt;
+        &lt;!-- បង្ហាញ Relative Links និងរូបភាពពន្យល់បច្ចេកទេស                         --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;about&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;១. អំពីខ្ញុំ និងគោលការណ៍ការងារ (About Me)&lt;/h2&gt;
+            &lt;div class=&quot;about-card&quot;&gt;
+                &lt;p&gt;
+                    នៅក្នុងការអភិវឌ្ឍគេហទំព័រទំនើប ខ្ញុំតែងតែប្រកាន់ខ្ជាប់នូវគោលការណ៍ស្នូលចំនួន ៣៖
+                &lt;/p&gt;
+                &lt;!-- បញ្ជីលក្ខណៈពិសេសសុទ្ធ (Pure Bullet List) គ្មានលេខរៀងឡើយ --&gt;
+                &lt;ul class=&quot;bullet-list&quot;&gt;
+                    &lt;li&gt;&lt;strong&gt;រចនាសម្ព័ន្ធកូដច្បាស់លាស់ (Semantic Structure)៖&lt;/strong&gt; ប្រើប្រាស់ស្លាក HTML5 ត្រឹមត្រូវតាមអត្ថន័យ ដើម្បីបង្កើន SEO និង Accessibility សម្រាប់ Screen Readers។&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;ប្រសិទ្ធភាពរូបភាព (Image Optimization)៖&lt;/strong&gt; កំណត់ទំហំ &lt;code&gt;width&lt;/code&gt; និង &lt;code&gt;height&lt;/code&gt; ច្បាស់លាស់ ដើម្បីជៀសវាងបញ្ហាទំព័ររលាក់ (Cumulative Layout Shift - CLS) និងប្រើប្រាស់ &lt;code&gt;loading=&quot;lazy&quot;&lt;/code&gt; ដើម្បីសន្សំសំចៃ Bandwidth។&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;សន្តិសុខនៃតំណភ្ជាប់ (Link Security)៖&lt;/strong&gt; រាល់ External Links ទាំងអស់ដែលបើកក្នុង &lt;code&gt;target=&quot;_blank&quot;&lt;/code&gt; ត្រូវតែភ្ជាប់ជាមួយ &lt;code&gt;rel=&quot;noopener noreferrer&quot;&lt;/code&gt; ជាដាច់ខាត ដើម្បីការពារការវាយប្រហារបែប Tabnabbing។&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ២៖ ស្នាដៃគម្រោង (PORTFOLIO GALLERY)                           --&gt;
+        &lt;!-- បង្ហាញរូបភាព Project Cards, loading=&quot;lazy&quot;, External &amp; Absolute URLs --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;portfolio&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;២. ស្នាដៃគម្រោងដែលបានបង្កើត (Portfolio Projects)&lt;/h2&gt;
+            &lt;p class=&quot;section-desc&quot;&gt;
+                ខាងក្រោមនេះជាគម្រោងជាក់ស្តែងដែលបានបង្កើតឡើង ដោយប្រើប្រាស់បច្ចេកវិទ្យា HTML5, CSS3, និង JavaScript៖
+            &lt;/p&gt;
+
+            &lt;div class=&quot;portfolio-grid&quot;&gt;
+                &lt;!-- Project Card 1 --&gt;
+                &lt;article class=&quot;project-card&quot;&gt;
+                    &lt;div class=&quot;card-thumb&quot;&gt;
+                        &lt;img src=&quot;images/project1.svg&quot; 
+                             alt=&quot;ផ្ទាំងបង្ហាញគំរូនៃគេហទំព័រព័ត៌មាននិស្សិតវិទ្យាស្ថាន Academy Portal&quot; 
+                             width=&quot;600&quot; 
+                             height=&quot;360&quot; 
+                             class=&quot;card-img&quot; 
+                             loading=&quot;lazy&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;card-body&quot;&gt;
+                        &lt;span class=&quot;card-category&quot;&gt;Web Application&lt;/span&gt;
+                        &lt;h3 class=&quot;card-title&quot;&gt;គេហទំព័រព័ត៌មាននិស្សិត (Academy Portal)&lt;/h3&gt;
+                        &lt;p class=&quot;card-text&quot;&gt;
+                            ប្រព័ន្ធគ្រប់គ្រង និងបង្ហាញកាលវិភាគសិក្សា លទ្ធផលប្រឡង និងព្រឹត្តិការណ៍និស្សិត។ រៀបចំឡើងដោយប្រើប្រាស់ Semantic HTML5 និង CSS Grid។
+                        &lt;/p&gt;
+                        &lt;div class=&quot;card-links&quot;&gt;
+                            &lt;!-- External Absolute URL with security attributes --&gt;
+                            &lt;a href=&quot;https://example.com/demo1&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-external&quot; title=&quot;បើកមើល Live Demo លើគេហទំព័រក្រៅ&quot;&gt;
+                                🚀 Live Demo ↗
+                            &lt;/a&gt;
+                            &lt;a href=&quot;https://github.com/example/university-portal&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-github&quot; title=&quot;បើកមើល Source Code លើ GitHub&quot;&gt;
+                                📂 Source Code ↗
+                            &lt;/a&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/article&gt;
+
+                &lt;!-- Project Card 2 --&gt;
+                &lt;article class=&quot;project-card&quot;&gt;
+                    &lt;div class=&quot;card-thumb&quot;&gt;
+                        &lt;img src=&quot;images/project2.svg&quot; 
+                             alt=&quot;ផ្ទាំងបង្ហាញគំរូនៃគេហទំព័រទេសចរណ៍ធម្មជាតិកម្ពុជា Eco-Cambodia&quot; 
+                             width=&quot;600&quot; 
+                             height=&quot;360&quot; 
+                             class=&quot;card-img&quot; 
+                             loading=&quot;lazy&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;card-body&quot;&gt;
+                        &lt;span class=&quot;card-category&quot;&gt;UI/UX &amp; Frontend&lt;/span&gt;
+                        &lt;h3 class=&quot;card-title&quot;&gt;ទេសចរណ៍ធម្មជាតិកម្ពុជា (Eco-Cambodia)&lt;/h3&gt;
+                        &lt;p class=&quot;card-text&quot;&gt;
+                            គេហទំព័រផ្សព្វផ្សាយតំបន់ទេសចរណ៍ធម្មជាតិ និងការការពារបរិស្ថាននៅកម្ពុជា ជាមួយការបង្កើនប្រសិទ្ធភាពរូបភាពតាមទូរស័ព្ទដៃ។
+                        &lt;/p&gt;
+                        &lt;div class=&quot;card-links&quot;&gt;
+                            &lt;a href=&quot;https://example.com/demo2&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-external&quot; title=&quot;បើកមើល Live Demo&quot;&gt;
+                                🚀 Live Demo ↗
+                            &lt;/a&gt;
+                            &lt;a href=&quot;https://github.com/example/eco-cambodia&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;link-btn link-github&quot; title=&quot;បើកមើល Source Code&quot;&gt;
+                                📂 Source Code ↗
+                            &lt;/a&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/article&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ៣៖ ពហុព័ត៌មាន (MULTIMEDIA: AUDIO, VIDEO &amp; EMBEDS)             --&gt;
+        &lt;!-- បង្ហាញស្លាក &lt;audio&gt;, &lt;video&gt;, និង &lt;iframe&gt;                           --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;multimedia&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;៣. ពហុព័ត៌មានក្នុងគេហទំព័រ (Multimedia &amp; Embeds)&lt;/h2&gt;
+            &lt;p class=&quot;section-desc&quot;&gt;
+                បង្ហាញការប្រើប្រាស់ Native HTML5 Media Tags និងការបង្កប់មាតិកាខាងក្រៅ (Embedded Content)៖
+            &lt;/p&gt;
+
+            &lt;div class=&quot;media-layout-grid&quot;&gt;
+                &lt;!-- Video Box --&gt;
+                &lt;div class=&quot;media-box video-box&quot;&gt;
+                    &lt;h3 class=&quot;media-title&quot;&gt;🎥 វីដេអូបទបង្ហាញគម្រោង (Native HTML5 &amp;lt;video&amp;gt;)&lt;/h3&gt;
+                    &lt;p class=&quot;media-desc&quot;&gt;
+                        ដំណើរការផ្ទាល់ក្នុង Browser តាមរយៈស្លាក &lt;code&gt;&amp;lt;video&amp;gt;&lt;/code&gt; ដោយមិនចាំបាច់ប្រើ Plugin ខាងក្រៅ និងមានភ្ជាប់ Poster Image៖
+                    &lt;/p&gt;
+                    &lt;div class=&quot;video-container&quot;&gt;
+                        &lt;video controls 
+                               poster=&quot;images/video-poster.svg&quot; 
+                               width=&quot;100%&quot; 
+                               preload=&quot;metadata&quot;
+                               class=&quot;native-video-player&quot;&gt;
+                            &lt;source src=&quot;media/demo-video.mp4&quot; type=&quot;video/mp4&quot;&gt;
+                            &lt;source src=&quot;media/demo-video.webm&quot; type=&quot;video/webm&quot;&gt;
+                            &lt;p&gt;
+                                កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការចាក់វីដេអូ HTML5 ឡើយ។ សូមទាញយកវីដេអូតាមរយៈ &lt;a href=&quot;media/demo-video.mp4&quot;&gt;តំណភ្ជាប់នេះ&lt;/a&gt;។
+                            &lt;/p&gt;
+                        &lt;/video&gt;
+                    &lt;/div&gt;
+                    &lt;span class=&quot;media-tag-hint&quot;&gt;Syntax: &amp;lt;video controls poster=&quot;...&quot;&amp;gt; &amp;lt;source src=&quot;...&quot; type=&quot;video/mp4&quot;&amp;gt; &amp;lt;/video&amp;gt;&lt;/span&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Audio Box --&gt;
+                &lt;div class=&quot;media-box audio-box&quot;&gt;
+                    &lt;h3 class=&quot;media-title&quot;&gt;🎵 សំឡេងបទបង្ហាញសង្ខេប (Native HTML5 &amp;lt;audio&amp;gt;)&lt;/h3&gt;
+                    &lt;p class=&quot;media-desc&quot;&gt;
+                        ចាក់សំឡេងពន្យល់សង្ខេបអំពីគម្រោងតាមរយៈស្លាក &lt;code&gt;&amp;lt;audio&amp;gt;&lt;/code&gt;៖
+                    &lt;/p&gt;
+                    &lt;div class=&quot;audio-container&quot;&gt;
+                        &lt;audio controls preload=&quot;none&quot; class=&quot;native-audio-player&quot;&gt;
+                            &lt;source src=&quot;media/podcast-intro.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+                            &lt;source src=&quot;media/podcast-intro.ogg&quot; type=&quot;audio/ogg&quot;&gt;
+                            &lt;p&gt;Browser របស់អ្នកមិនគាំទ្រ HTML5 Audio ឡើយ។&lt;/p&gt;
+                        &lt;/audio&gt;
+                    &lt;/div&gt;
+                    &lt;span class=&quot;media-tag-hint&quot;&gt;Syntax: &amp;lt;audio controls&amp;gt; &amp;lt;source src=&quot;...&quot; type=&quot;audio/mpeg&quot;&amp;gt; &amp;lt;/audio&amp;gt;&lt;/span&gt;
+
+                    &lt;!-- YouTube Embed Wrapper --&gt;
+                    &lt;div class=&quot;youtube-embed-section&quot;&gt;
+                        &lt;h4 class=&quot;sub-media-title&quot;&gt;📺 វីដេអូបង្កប់ពី YouTube (&amp;lt;iframe&amp;gt;)&lt;/h4&gt;
+                        &lt;div class=&quot;responsive-iframe-wrapper&quot;&gt;
+                            &lt;!-- YouTube Embed with Sandbox and Security flags --&gt;
+                            &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ&quot; 
+                                    title=&quot;វីដេអូបង្រៀនបង្កើតគេហទំព័រ HTML5&quot; 
+                                    loading=&quot;lazy&quot; 
+                                    allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; 
+                                    allowfullscreen&gt;
+                            &lt;/iframe&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ================================================================== --&gt;
+        &lt;!-- ផ្នែកទី ៤៖ ព័ត៌មានទំនាក់ទំនង (CONTACT, MAILTO, TEL &amp; MAP IFRAME)       --&gt;
+        &lt;!-- ================================================================== --&gt;
+        &lt;section id=&quot;contact&quot; class=&quot;content-section&quot;&gt;
+            &lt;h2 class=&quot;section-title&quot;&gt;៤. ព័ត៌មានទំនាក់ទំនងផ្លូវការ (Contact &amp; Location)&lt;/h2&gt;
+
+            &lt;div class=&quot;contact-grid&quot;&gt;
+                &lt;div class=&quot;contact-info-card&quot;&gt;
+                    &lt;h3&gt;ទាក់ទងខ្ញុំបាទផ្ទាល់&lt;/h3&gt;
+                    &lt;p&gt;
+                        លោកអ្នកអាចធ្វើការទាក់ទងមកខ្ញុំបាទសម្រាប់ការងារ គម្រោងសហការ ឬការពិគ្រោះយោបល់បច្ចេកវិទ្យា៖
+                    &lt;/p&gt;
+
+                    &lt;div class=&quot;contact-links-list&quot;&gt;
+                        &lt;!-- Email Link with Subject &amp; Body parameters --&gt;
+                        &lt;div class=&quot;contact-link-row&quot;&gt;
+                            &lt;span class=&quot;icon&quot;&gt;📧&lt;/span&gt;
+                            &lt;div class=&quot;details&quot;&gt;
+                                &lt;strong&gt;ផ្ញើសារអ៊ីមែល (Mailto Protocol)៖&lt;/strong&gt;&lt;br&gt;
+                                &lt;a href=&quot;mailto:sok.vibol.dev@example.edu.kh?subject=Inquiry%20from%20Portfolio&amp;body=ជំរាបសួរ%20វិបុល%2C&quot; class=&quot;protocol-link&quot; title=&quot;ចុចដើម្បីបើកកម្មវិធី Email ផ្ញើសារភ្លាមៗ&quot;&gt;
+                                    sok.vibol.dev@example.edu.kh
+                                &lt;/a&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+
+                        &lt;!-- Telephone Link for Direct Dial on Mobile --&gt;
+                        &lt;div class=&quot;contact-link-row&quot;&gt;
+                            &lt;span class=&quot;icon&quot;&gt;📱&lt;/span&gt;
+                            &lt;div class=&quot;details&quot;&gt;
+                                &lt;strong&gt;ទូរស័ព្ទផ្ទាល់ (Tel Protocol)៖&lt;/strong&gt;&lt;br&gt;
+                                &lt;a href=&quot;tel:+85512345678&quot; class=&quot;protocol-link&quot; title=&quot;ចុចដើម្បីហៅទូរស័ព្ទចេញភ្លាមៗលើទូរស័ព្ទដៃ&quot;&gt;
+                                    (+855) 12 345 678
+                                &lt;/a&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+
+                        &lt;!-- Physical Location --&gt;
+                        &lt;div class=&quot;contact-link-row&quot;&gt;
+                            &lt;span class=&quot;icon&quot;&gt;📍&lt;/span&gt;
+                            &lt;div class=&quot;details&quot;&gt;
+                                &lt;strong&gt;ទីតាំងការិយាល័យសិក្សា៖&lt;/strong&gt;&lt;br&gt;
+                                ដេប៉ាតឺម៉ង់វិទ្យាសាស្ត្រកុំព្យូទ័រ វិទ្យាស្ថានបច្ចេកវិទ្យាឌីជីថល រាជធានីភ្នំពេញ
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Google Maps Embed via &lt;iframe&gt; --&gt;
+                &lt;div class=&quot;contact-map-card&quot;&gt;
+                    &lt;h3&gt;📍 ផែនទីទីតាំងជាក់ស្តែង (Google Maps Embed)&lt;/h3&gt;
+                    &lt;div class=&quot;map-iframe-container&quot;&gt;
+                        &lt;iframe src=&quot;https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.770643666986!2d104.88812337583605!3d11.568291844078516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109519fe4077d69%3A0x20138e822e434660!2sRoyal%20Academy%20of%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1700000000000!5m2!1sen!2skh&quot; 
+                                width=&quot;100%&quot; 
+                                height=&quot;260&quot; 
+                                style=&quot;border:0;&quot; 
+                                allowfullscreen=&quot;&quot; 
+                                loading=&quot;lazy&quot; 
+                                referrerpolicy=&quot;no-referrer-when-downgrade&quot;
+                                title=&quot;ផែនទីវិទ្យាស្ថានបច្ចេកវិទ្យា ITC&quot;&gt;
+                        &lt;/iframe&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ប៊ូតុងត្រឡប់ទៅលើគេបង្អស់ (Back to Top Internal Anchor) --&gt;
+        &lt;div class=&quot;back-to-top-wrapper&quot;&gt;
+            &lt;a href=&quot;#top&quot; class=&quot;btn-back-to-top&quot; title=&quot;ត្រឡប់ទៅផ្នែកខាងលើគេបង្អស់នៃទំព័រ&quot;&gt;
+                ▲ ត្រឡប់ទៅលើគេបង្អស់ (Back to Top)
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+    &lt;/main&gt;
+
+    &lt;!-- ====================================================================== --&gt;
+    &lt;!-- ផ្នែកបាតទំព័រ (PAGE FOOTER)                                             --&gt;
+    &lt;!-- ====================================================================== --&gt;
+    &lt;footer class=&quot;site-footer&quot;&gt;
+        &lt;div class=&quot;container footer-content&quot;&gt;
+            &lt;p&gt;
+                រក្សាសិទ្ធិគ្រប់យ៉ាង © ២០២៦ សុខ វិបុល | បង្កើតឡើងសម្រាប់មុខវិជ្ជា Web Design ឆ្នាំទី ៣ (ជំពូកទី ៦)
+            &lt;/p&gt;
+            &lt;p class=&quot;footer-sub&quot;&gt;
+                បច្ចេកវិទ្យា៖ HTML5 Hyperlinks, Responsive Images, Audio, Video, និង Secure iFrames
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- ====================================================================== --&gt;
+    &lt;!-- ផ្ទាំង MODAL សម្រាប់បង្ហាញកូដដើម និងការត្រួតពិនិត្យ (MODAL)             --&gt;
+    &lt;!-- ====================================================================== --&gt;
+    &lt;div id=&quot;modal-source&quot; class=&quot;modal-overlay&quot; hidden&gt;
+        &lt;div class=&quot;modal-dialog&quot;&gt;
+            &lt;div class=&quot;modal-header&quot;&gt;
+                &lt;h3&gt;កូដ HTML5 ដើមនៃទំព័រនេះ (Raw HTML Source Code)&lt;/h3&gt;
+                &lt;button type=&quot;button&quot; class=&quot;btn-close-modal&quot; aria-label=&quot;Close Modal&quot;&gt;&amp;times;&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;modal-body&quot;&gt;
+                &lt;p class=&quot;modal-help&quot;&gt;
+                    កូដ HTML5 ស្តង់ដារដែលបង្ហាញពីការប្រើប្រាស់ &lt;code&gt;&amp;lt;a&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;img&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;audio&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;video&amp;gt;&lt;/code&gt;, និង &lt;code&gt;&amp;lt;iframe&amp;gt;&lt;/code&gt;៖
+                &lt;/p&gt;
+                &lt;pre class=&quot;code-viewer&quot;&gt;&lt;code id=&quot;code-content&quot;&gt;&lt;/code&gt;&lt;/pre&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;modal-footer&quot;&gt;
+                &lt;button type=&quot;button&quot; id=&quot;btn-copy-code&quot; class=&quot;btn-secondary&quot;&gt;📋 ចម្លងកូដ (Copy Code)&lt;/button&gt;
+                &lt;button type=&quot;button&quot; class=&quot;btn-primary btn-close-modal&quot;&gt;យល់ព្រម (Close)&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- JavaScript Controller --&gt;
+    &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Tab CSS -->
+      <div id="tab-css" class="tab-pane">
+        <div class="code-block-container">
+          <div class="code-header-bar">
+            <span class="code-file-name">🎨 css/style.css (Complete Working Code)</span>
+            <button class="btn-copy" onclick="copyCode(this, 'full-code-css')">📋 ចម្លង style.css ទាំងមូល</button>
+          </div>
+          <pre class="code-view" id="full-code-css"><code>/* ==========================================================================
+   CSS Stylesheet for Chapter 06: Personal Portfolio Homepage
+   Links, Images, Audio, Video, and Embedded Content Styling
+   ========================================================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --dark: #0f172a;
+    --dark-surface: #1e293b;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #e2e8f0;
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: &#x27;Kantumruy Pro&#x27;, &#x27;Khmer OS Siemreap&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+    padding-bottom: 40px;
+}
+
+/* ==========================================================================
+   Learning Tools HUD (Sticky Top)
+   ========================================================================== */
+.hud-panel {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 8px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    border-bottom: 2px solid #38bdf8;
+}
+
+.hud-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+}
+
+.badge-chapter {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hud-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.hud-btn {
+    background: #1e293b;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hud-btn:hover {
+    background: #334155;
+    border-color: #64748b;
+}
+
+.hud-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.hud-btn.highlight {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Sticky Main Navigation Bar
+   ========================================================================== */
+.main-nav {
+    position: sticky;
+    top: 45px;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.brand-link:hover {
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-item {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+    color: var(--primary);
+}
+
+.btn-github-nav {
+    background: var(--dark);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    transition: background 0.2s ease;
+}
+
+.btn-github-nav:hover {
+    background: #334155;
+}
+
+/* ==========================================================================
+   Container &amp; General Layout
+   ========================================================================== */
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.content-section {
+    margin-top: 48px;
+    scroll-margin-top: 110px;
+}
+
+h2.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    margin-bottom: 20px;
+}
+
+/* Pure Bullet Lists */
+ul.bullet-list {
+    margin-left: 24px;
+    margin-bottom: 14px;
+}
+
+ul.bullet-list li {
+    margin-bottom: 8px;
+    text-align: justify;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    margin-top: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-grid {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+}
+
+.profile-avatar {
+    border-radius: 50%;
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.25);
+    border: 4px solid #ffffff;
+    flex-shrink: 0;
+    display: block;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.badge-tag {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+h1.hero-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    text-align: justify;
+    margin-bottom: 22px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--dark);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background: #334155;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    background: #f1f5f9;
+}
+
+/* ==========================================================================
+   About Card
+   ========================================================================== */
+.about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Portfolio Grid &amp; Project Cards
+   ========================================================================== */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .card-img {
+    transform: scale(1.03);
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-category {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+h3.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.card-text {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-align: justify;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.card-links {
+    display: flex;
+    gap: 10px;
+}
+
+.link-btn {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.link-external {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.link-external:hover {
+    background: #dbeafe;
+}
+
+.link-github {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.link-github:hover {
+    background: #e2e8f0;
+}
+
+/* ==========================================================================
+   Multimedia Section (Audio, Video, iFrames)
+   ========================================================================== */
+.media-layout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.media-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+h3.media-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.media-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.video-container {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #000000;
+    margin-bottom: 10px;
+}
+
+.native-video-player {
+    display: block;
+    max-height: 240px;
+}
+
+.audio-container {
+    margin: 12px 0 16px;
+}
+
+.native-audio-player {
+    width: 100%;
+    outline: none;
+}
+
+.media-tag-hint {
+    display: block;
+    font-family: &#x27;Consolas&#x27;, monospace;
+    font-size: 11.5px;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed var(--border-color);
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    margin-top: 10px;
+}
+
+.youtube-embed-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+h4.sub-media-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+/* Responsive 16:9 iframe wrapper */
+.responsive-iframe-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.responsive-iframe-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==========================================================================
+   Contact Section &amp; Google Maps Embed
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.contact-info-card, .contact-map-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-info-card h3, .contact-map-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.contact-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.contact-link-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13.5px;
+}
+
+.contact-link-row .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.protocol-link {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.protocol-link:hover {
+    color: var(--primary-dark);
+}
+
+.map-iframe-container {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   Back to Top Button
+   ========================================================================== */
+.back-to-top-wrapper {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.btn-back-to-top {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-back-to-top:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+    background: var(--dark);
+    color: #94a3b8;
+    padding: 24px 0;
+    margin-top: 48px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   INTERACTIVE INSPECTORS (HUD OVERLAYS)
+   ========================================================================== */
+/* Link Inspector Overlay */
+body.inspect-links a[href^=&quot;#&quot;] {
+    outline: 2px dashed #16a34a !important;
+    position: relative;
+}
+body.inspect-links a[href^=&quot;#&quot;]::after {
+    content: &#x27; [Internal #]&#x27;;
+    color: #16a34a;
+    font-size: 10px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+body.inspect-links a[href^=&quot;http&quot;] {
+    outline: 2px dashed #2563eb !important;
+    position: relative;
+}
+body.inspect-links a[href^=&quot;http&quot;]::after {
+    content: &#x27; [External ↗]&#x27;;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+body.inspect-links a[href^=&quot;mailto:&quot;],
+body.inspect-links a[href^=&quot;tel:&quot;] {
+    outline: 2px dashed #d97706 !important;
+    position: relative;
+}
+body.inspect-links a[href^=&quot;mailto:&quot;]::after { content: &#x27; [Mailto Protocol]&#x27;; color: #d97706; font-size: 10px; font-weight: bold; font-family: monospace; }
+body.inspect-links a[href^=&quot;tel:&quot;]::after { content: &#x27; [Tel Protocol]&#x27;; color: #d97706; font-size: 10px; font-weight: bold; font-family: monospace; }
+
+/* Alt Text Inspector Overlay */
+body.inspect-alt img {
+    outline: 3px solid #f59e0b !important;
+    position: relative;
+}
+
+.alt-badge-overlay {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #fef08a;
+    font-family: &#x27;Consolas&#x27;, monospace;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    z-index: 100;
+    pointer-events: none;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   Modal Dialogs
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-dialog {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 820px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.btn-close-modal {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    padding: 12px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+pre.code-viewer {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-family: &#x27;Consolas&#x27;, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #0f172a;
+    overflow-x: auto;
+    max-height: 480px;
+}
+
+/* Media Status Toast */
+.media-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0f172a;
+    color: #ffffff;
+    border-left: 4px solid #10b981;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    z-index: 2500;
+    font-size: 13.5px;
+    animation: toastSlide 0.3s ease;
+}
+
+@keyframes toastSlide {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .hero-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-actions {
+        justify-content: center;
+    }
+    .nav-links {
+        display: none;
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- Tab JS -->
+      <div id="tab-js" class="tab-pane">
+        <div class="code-block-container">
+          <div class="code-header-bar">
+            <span class="code-file-name">⚡ js/app.js (Complete Working Code)</span>
+            <button class="btn-copy" onclick="copyCode(this, 'full-code-js')">📋 ចម្លង app.js ទាំងមូល</button>
+          </div>
+          <pre class="code-view" id="full-code-js"><code>/**
+ * JavaScript Controller for Chapter 06: Personal Portfolio Homepage
+ * Provides Interactive Learning Tools for Links, Images, Audio, Video &amp; Embeds
+ */
+
+document.addEventListener(&#x27;DOMContentLoaded&#x27;, () =&gt; {
+    initLinkInspector();
+    initAltTextInspector();
+    initMediaStatusHUD();
+    initSourceCodeViewer();
+    initModalControls();
+});
+
+// ============================================================================
+// 1. Link Inspector (Toggle Highlight for Internal vs External vs Protocol)
+// ============================================================================
+function initLinkInspector() {
+    const btn = document.getElementById(&#x27;btn-toggle-links&#x27;);
+    if (!btn) return;
+
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const isActive = document.body.classList.toggle(&#x27;inspect-links&#x27;);
+        btn.classList.toggle(&#x27;active&#x27;, isActive);
+        btn.innerHTML = isActive 
+            ? &#x27;🔗 លាក់ការពិនិត្យ Links&#x27; 
+            : &#x27;🔗 ពិនិត្យតំណភ្ជាប់ (Links)&#x27;;
+    });
+}
+
+// ============================================================================
+// 2. Alt Text Inspector (Show Alt Text Badges over Images)
+// ============================================================================
+function initAltTextInspector() {
+    const btn = document.getElementById(&#x27;btn-toggle-alt&#x27;);
+    if (!btn) return;
+
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const isActive = document.body.classList.toggle(&#x27;inspect-alt&#x27;);
+        btn.classList.toggle(&#x27;active&#x27;, isActive);
+        btn.innerHTML = isActive 
+            ? &#x27;🖼️ លាក់ Alt Text Badges&#x27; 
+            : &#x27;🖼️ ពិនិត្យ Alt Text&#x27;;
+
+        // Add or remove overlay badges
+        const existingBadges = document.querySelectorAll(&#x27;.alt-badge-overlay&#x27;);
+        if (!isActive) {
+            existingBadges.forEach(b =&gt; b.remove());
+            return;
+        }
+
+        const images = document.querySelectorAll(&#x27;img&#x27;);
+        images.forEach(img =&gt; {
+            const parent = img.parentElement;
+            if (parent) {
+                parent.style.position = &#x27;relative&#x27;;
+                const badge = document.createElement(&#x27;div&#x27;);
+                badge.className = &#x27;alt-badge-overlay&#x27;;
+                const altText = img.getAttribute(&#x27;alt&#x27;) || &#x27;⚠️ គ្មាន alt attribute (No Alt)&#x27;;
+                const dim = `${img.width}x${img.height}px`;
+                badge.textContent = `alt=&quot;${altText}&quot; [${dim}]`;
+                parent.appendChild(badge);
+            }
+        });
+    });
+}
+
+// ============================================================================
+// 3. Media Status HUD (Audit Audio, Video, Images and Security)
+// ============================================================================
+function initMediaStatusHUD() {
+    const btn = document.getElementById(&#x27;btn-media-status&#x27;);
+    if (!btn) return;
+
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const imgCount = document.querySelectorAll(&#x27;img&#x27;).length;
+        const missingAlt = Array.from(document.querySelectorAll(&#x27;img&#x27;)).filter(img =&gt; !img.hasAttribute(&#x27;alt&#x27;)).length;
+        const videoCount = document.querySelectorAll(&#x27;video&#x27;).length;
+        const audioCount = document.querySelectorAll(&#x27;audio&#x27;).length;
+        const iframeCount = document.querySelectorAll(&#x27;iframe&#x27;).length;
+        const extLinks = document.querySelectorAll(&#x27;a[target=&quot;_blank&quot;]&#x27;);
+        const insecureLinks = Array.from(extLinks).filter(a =&gt; {
+            const rel = a.getAttribute(&#x27;rel&#x27;) || &#x27;&#x27;;
+            return !rel.includes(&#x27;noopener&#x27;);
+        }).length;
+
+        // Display Toast Notification
+        const toast = document.createElement(&#x27;div&#x27;);
+        toast.className = &#x27;media-toast&#x27;;
+        toast.innerHTML = `
+            &lt;strong&gt;📊 របាយការណ៍ Media &amp; Links Audit៖&lt;/strong&gt;&lt;br&gt;
+            • រូបភាពសរុប៖ ${imgCount} (ខ្វះ Alt: ${missingAlt === 0 ? &#x27;✅ គ្មាន&#x27; : &#x27;⚠️ &#x27; + missingAlt})&lt;br&gt;
+            • វីដេអូ HTML5៖ ${videoCount} | សំឡេង HTML5៖ ${audioCount}&lt;br&gt;
+            • ស្លាក iFrames៖ ${iframeCount} (YouTube &amp; Google Maps)&lt;br&gt;
+            • External Links សុវត្ថិភាព៖ ${extLinks.length - insecureLinks}/${extLinks.length} ${insecureLinks === 0 ? &#x27;✅ ជាប់ស្តង់ដា rel=&quot;noopener&quot;&#x27; : &#x27;⚠️ ខ្វះ&#x27;}
+        `;
+
+        document.body.appendChild(toast);
+        setTimeout(() =&gt; {
+            toast.remove();
+        }, 5000);
+    });
+}
+
+// ============================================================================
+// 4. Raw HTML Source Code Viewer &amp; Copy Button
+// ============================================================================
+function initSourceCodeViewer() {
+    const btnSource = document.getElementById(&#x27;btn-view-source&#x27;);
+    const modalSource = document.getElementById(&#x27;modal-source&#x27;);
+    const codeContent = document.getElementById(&#x27;code-content&#x27;);
+    const btnCopy = document.getElementById(&#x27;btn-copy-code&#x27;);
+    if (!btnSource || !modalSource || !codeContent) return;
+
+    btnSource.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const rawHtml = `&lt;!DOCTYPE html&gt;\n` + document.documentElement.outerHTML;
+        codeContent.textContent = rawHtml;
+        modalSource.hidden = false;
+    });
+
+    if (btnCopy) {
+        btnCopy.addEventListener(&#x27;click&#x27;, () =&gt; {
+            navigator.clipboard.writeText(codeContent.textContent).then(() =&gt; {
+                const originalText = btnCopy.textContent;
+                btnCopy.textContent = &#x27;✅ បានចម្លងរួចរាល់! (Copied)&#x27;;
+                setTimeout(() =&gt; {
+                    btnCopy.textContent = originalText;
+                }, 2000);
+            }).catch(err =&gt; {
+                console.error(&#x27;Clipboard copy failed:&#x27;, err);
+            });
+        });
+    }
+}
+
+// ============================================================================
+// 5. Modal Controller
+// ============================================================================
+function initModalControls() {
+    const overlays = document.querySelectorAll(&#x27;.modal-overlay&#x27;);
+    const closeButtons = document.querySelectorAll(&#x27;.btn-close-modal&#x27;);
+
+    closeButtons.forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+            overlays.forEach(modal =&gt; modal.hidden = true);
+        });
+    });
+
+    overlays.forEach(modal =&gt; {
+        modal.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+            if (e.target === modal) {
+                modal.hidden = true;
+            }
+        });
+    });
+
+    document.addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
+        if (e.key === &#x27;Escape&#x27;) {
+            overlays.forEach(modal =&gt; modal.hidden = true);
+        }
+    });
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Self-Check Quality Checklist -->
+    <h2 class="section-heading">៤. បញ្ជីផ្ទៀងផ្ទាត់គុណភាពកូដ (Self-Check Quality Checklist)</h2>
+    <div class="callout callout-tip">
+      <p><strong>មុនពេលបញ្ជូនកិច្ចការ សូមផ្ទៀងផ្ទាត់ចំណុចខាងក្រោម៖</strong></p>
+      <ul style="margin: 0.5rem 0 0 1.25rem;">
+        <li>[ ] ឯកសារ <code>index.html</code> ដំណើរការត្រឹមត្រូវជាមួយ Live Server ដោយគ្មាន Error ក្នុង Console</li>
+        <li>[ ] រចនាសម្ព័ន្ធកូដប្រើប្រាស់ Semantic Tags ត្រឹមត្រូវ (header, nav, main, section, footer)</li>
+        <li>[ ] ឆ្លងកាត់ការត្រួតពិនិត្យលើ W3C Validator (<a href="https://validator.w3.org" target="_blank" rel="noopener">validator.w3.org</a>) ដោយគ្មាន Error</li>
+        <li>[ ] ប្លង់គេហទំព័របង្ហាញសមាមាត្រត្រឹមត្រូវទាំងលើទូរស័ព្ទដៃ (Mobile View) និងកុំព្យូទ័រ (Desktop View)</li>
+        <li>[ ] រូបភាព និងតំណភ្ជាប់ទាំងអស់ដំណើរការត្រឹមត្រូវ (No Broken Links / Images)</li>
+      </ul>
+    </div>
+
+    <!-- Section 5: 100-Point Rubric -->
+    <h2 class="section-heading">៥. តារាងពិន្ទុវាយតម្លៃ ១០០ ពិន្ទុ (100-Point Evaluation Rubric)</h2>
+    <div class="table-responsive">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">លក្ខណៈវិនិច្ឆ័យ (Criteria)</th>
+            <th style="width: 15%;">ទម្ងន់ពិន្ទុ</th>
+            <th style="width: 60%;">សូចនាករវាស់វែងសមត្ថភាព (Performance Indicators)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>១. រចនាសម្ព័ន្ធកូដ & HTML5 Semantics</strong></td>
+            <td style="text-align: center; font-weight: 700; color: #0284C7;">២៥ ពិន្ទុ</td>
+            <td>ប្រើប្រាស់ Semantic Elements ត្រឹមត្រូវតាមស្ដង់ដារ W3C, DOCTYPE, ឋានានុក្រម Headings (H1-H6) ច្បាស់លាស់ និងរៀបចំ Indentation ស្អាតបាត។</td>
+          </tr>
+          <tr>
+            <td><strong>២. រចនាប័ទ្ម CSS & Responsive Design</strong></td>
+            <td style="text-align: center; font-weight: 700; color: #0284C7;">២៥ ពិន្ទុ</td>
+            <td>ប្រើប្រាស់ CSS Variables (:root), Box Model, Flexbox/Grid បានត្រឹមត្រូវ និងមាន Media Queries គាំទ្រការបង្ហាញលើ Mobile បានយ៉ាងរលូន។</td>
+          </tr>
+          <tr>
+            <td><strong>៣. ភាពត្រឹមត្រូវនៃមុខងារអនុវត្ត</strong></td>
+            <td style="text-align: center; font-weight: 700; color: #0284C7;">២៥ ពិន្ទុ</td>
+            <td>សមាសភាគស្នូលនៃមេរៀន (ការបង្កើតទំព័រដើមផលប័ត្រស្នាដៃផ្ទាល់ខ្លួន) ដំណើរការពេញលេញ គ្មាន Error និងឆ្លើយតបទៅនឹងគោលបំណងនៃមន្ទីរពិសោធន៍។</td>
+          </tr>
+          <tr>
+            <td><strong>៤. សោភ័ណភាព UI/UX & ភាពងាយស្រួល</strong></td>
+            <td style="text-align: center; font-weight: 700; color: #0284C7;">១៥ ពិន្ទុ</td>
+            <td>ការជ្រើសរើសកម្រិតពណ៌ផ្ទុយត្រឹមត្រូវតាម WCAG, ការរៀបចំគម្លាត Spacing ស្មើដៃ និងទំហំអក្សរងាយស្រួលអានលើគ្រប់ឧបករណ៍។</td>
+          </tr>
+          <tr>
+            <td><strong>៥. វិន័យកូដ និងការរៀបចំឯកសារគម្រោង</strong></td>
+            <td style="text-align: center; font-weight: 700; color: #0284C7;">១០ ពិន្ទុ</td>
+            <td>រៀបចំ Folder តាមស្តង់ដារវិជ្ជាជីវៈ (css, js, images), ការដាក់ឈ្មោះឯកសារជាអក្សរតូចគ្មានដកឃ្លា និងមាន Comments ពន្យល់កូដច្បាស់លាស់។</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- Floating Toast Notification -->
+<div id="toastNotification" class="toast-notification">
+  <span>✅</span>
+  <span id="toastMsg">បានចម្លងកូដដោយជោគជ័យ!</span>
+</div>
+
+<!-- Interactive Scripts -->
+<script>
+  // Font Size Adjuster
+  let currentFontScale = 16;
+  function changeFontSize(delta) {
+    currentFontScale = Math.max(13, Math.min(22, currentFontScale + delta));
+    document.documentElement.style.setProperty('--font-scale', currentFontScale + 'px');
+  }
+
+  // Copy Code Functionality
+  function copyCode(btn, elementId) {
+    const codeEl = document.getElementById(elementId);
+    if (!codeEl) return;
+    
+    const textToCopy = codeEl.innerText || codeEl.textContent;
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '✅ ចម្លងរួចរាល់!';
+      btn.classList.add('copied');
+      showToast('បានចម្លងកូដដោយជោគជ័យ!');
+      
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.classList.remove('copied');
+      }, 2500);
+    }).catch(err => {
+      console.error('Failed to copy: ', err);
+      showToast('មិនអាចចម្លងកូដបានទេ សូមសាកល្បងម្តងទៀត');
+    });
+  }
+
+  // Show Toast
+  function showToast(msg) {
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMsg');
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2800);
+  }
+
+  // Tab Switching
+  function switchTab(btn, tabId) {
+    const card = btn.closest('.step-card') || document;
+    card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    card.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    
+    btn.classList.add('active');
+    const targetPane = document.getElementById(tabId);
+    if (targetPane) targetPane.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
