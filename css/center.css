@@ -1,0 +1,38 @@
+/* css/center.css — គំរូ Alignment ដែលប្រើញឹកញាប់ */
+
+/* ១. ដាក់កណ្តាលទាំងផ្តេក និងបញ្ឈរ */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+}
+
+/* ២. margin-left: auto យកចន្លោះសល់ទាំងអស់ */
+.push {
+    display: flex;
+    gap: 8px;
+}
+.push .last {
+    margin-left: auto;
+}
+
+/* ៣. Icon + Text */
+.media {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.media .icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    color: #FFFFFF;
+    background-color: #FFB300;
+}
+.media p { margin: 0; }

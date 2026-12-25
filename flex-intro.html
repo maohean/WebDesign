@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Flexbox</title>
+    <link rel="stylesheet" href="css/demo.css">
+    <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+    <h2>Without flex: block items stack</h2>
+    <div class="box">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+    </div>
+
+    <h2>display: flex — items sit in a row</h2>
+    <div class="box flex">           <!-- Flex Container -->
+        <div class="item">1</div>    <!-- Flex Items -->
+        <div class="item">2</div>
+        <div class="item">3</div>
+    </div>
+
+    <h2>display: flex + gap + justify-content + align-items</h2>
+    <div class="box flex aligned">
+        <div class="item">1</div>
+        <div class="item tall">2 (taller)</div>
+        <div class="item">3</div>
+    </div>
+</body>
+</html>

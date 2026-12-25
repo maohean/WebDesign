@@ -1,0 +1,154 @@
+/* =========================================================
+   navbar.css — Responsive Navigation Bar (Chapter 16 Lab)
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1E293B;
+    background-color: #F8FAFC;
+}
+
+/* ---------- 1. Navbar = Flex Container ---------- */
+.navbar {
+    display: flex;
+    align-items: center;            /* Cross axis៖ តម្រឹមកណ្តាលបញ្ឈរ */
+    justify-content: space-between; /* Main axis៖ Brand ឆ្វេង Menu ស្តាំ */
+    gap: 24px;
+    padding: 12px 32px;
+    background-color: #0F172A;
+}
+
+/* Brand៖ Flex ក្នុង Flex (Nested) */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.brand b {
+    color: #38BDF8;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;        /* ដាក់អក្សរ K នៅកណ្តាលការ៉េ */
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-weight: bold;
+    background-color: #38BDF8;
+    color: #0F172A;
+}
+
+/* ---------- 2. Menu ---------- */
+.menu {
+    display: flex;
+    align-items: center;
+    flex: 1;                        /* យកចន្លោះដែលសល់ */
+    justify-content: space-between;
+}
+
+.links {
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;                 /* Links នៅកណ្តាល */
+    padding: 0;
+    list-style: none;
+}
+
+.links a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #CBD5E1;
+    text-decoration: none;
+}
+
+.links a:hover,
+.links a[aria-current="page"] {
+    color: #FFFFFF;
+    background-color: #1E293B;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-ghost {
+    color: #E2E8F0;
+    border: 1px solid #334155;
+}
+
+.btn-solid {
+    color: #0F172A;
+    background-color: #38BDF8;
+}
+
+.menu-toggle {
+    display: none;                  /* លាក់លើ Desktop */
+    padding: 6px 12px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 22px;
+    color: #FFFFFF;
+    background: none;
+    cursor: pointer;
+}
+
+.hero {
+    padding: 48px 32px;
+    text-align: center;
+}
+
+/* ---------- 3. Mobile (< 768px) ---------- */
+/* Media Query នឹងរៀនលម្អិតនៅជំពូកទី២១ */
+@media (max-width: 767px) {
+    .navbar {
+        flex-wrap: wrap;            /* Menu ធ្លាក់ទៅជួរថ្មី */
+        padding: 12px 16px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu {
+        display: none;              /* លាក់រហូតដល់ចុច ☰ */
+        flex-basis: 100%;           /* ពេញទទឹង */
+        flex-direction: column;     /* Links ជាជួរឈរ */
+        align-items: stretch;
+        gap: 12px;
+        padding-bottom: 8px;
+    }
+
+    .menu.open {
+        display: flex;
+    }
+
+    .links {
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .actions .btn {
+        flex: 1;                    /* ប៊ូតុងពីរ ទទឹងស្មើគ្នា */
+        text-align: center;
+    }
+}

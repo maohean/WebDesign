@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>align-content</title>
+    <link rel="stylesheet" href="css/demo.css">
+    <style>
+        /* align-content៖ តម្រឹមជួរ (Lines) ទាំងមូល ; ត្រូវការ flex-wrap: wrap */
+        .box { display: flex; flex-wrap: wrap; gap: 6px; height: 140px; width: 300px; }
+        .item { width: 120px; }
+    </style>
+</head>
+<body>
+    <h2>align-content: flex-start</h2>
+    <div class="box" style="align-content: flex-start;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h2>align-content: center</h2>
+    <div class="box" style="align-content: center;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h2>align-content: space-between</h2>
+    <div class="box" style="align-content: space-between;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h2>align-content: stretch</h2>
+    <div class="box" style="align-content: stretch;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+</body>
+</html>

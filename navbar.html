@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navigation Bar</title>
+    <link rel="stylesheet" href="css/navbar.css">
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="#">
+            <span class="brand-logo">K</span>
+            Khmer<b>Code</b>
+        </a>
+
+        <!-- ប៊ូតុង Hamburger (បង្ហាញតែលើទូរស័ព្ទ) -->
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">☰</button>
+
+        <nav id="menu" class="menu">
+            <ul class="links">
+                <li><a href="#" aria-current="page">Home</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Projects</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+            <div class="actions">
+                <a class="btn btn-ghost" href="#">Log in</a>
+                <a class="btn btn-solid" href="#">Sign up</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h1>Responsive Navigation Bar</h1>
+        <p>Resize the browser: below 768px the links move into a ☰ menu.</p>
+    </main>
+
+    <script src="js/navbar.js"></script>
+</body>
+</html>

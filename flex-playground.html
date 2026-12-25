@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Playground</title>
+    <link rel="stylesheet" href="css/demo.css">
+    <link rel="stylesheet" href="css/playground.css">
+</head>
+<body>
+    <h1>Flexbox Playground</h1>
+    <div class="layout">
+        <!-- ផ្ទាំងបញ្ជា៖ ជ្រើសតម្លៃ ហើយមើលលទ្ធផលភ្លាម -->
+        <form class="controls">
+            <label>flex-direction
+                <select data-prop="flex-direction">
+                    <option>row</option><option>row-reverse</option>
+                    <option>column</option><option>column-reverse</option>
+                </select>
+            </label>
+            <label>justify-content
+                <select data-prop="justify-content">
+                    <option>flex-start</option><option>center</option><option>flex-end</option>
+                    <option>space-between</option><option>space-around</option><option>space-evenly</option>
+                </select>
+            </label>
+            <label>align-items
+                <select data-prop="align-items">
+                    <option>stretch</option><option>flex-start</option><option>center</option>
+                    <option>flex-end</option><option>baseline</option>
+                </select>
+            </label>
+            <label>gap
+                <select data-prop="gap">
+                    <option>0px</option><option selected>8px</option><option>16px</option><option>32px</option>
+                </select>
+            </label>
+        </form>
+
+        <div>
+            <div id="stage" class="box stage">
+                <div class="item">1</div>
+                <div class="item big">2</div>
+                <div class="item">3</div>
+            </div>
+            <pre id="code" class="code"></pre>
+        </div>
+    </div>
+    <script src="js/playground.js"></script>
+</body>
+</html>

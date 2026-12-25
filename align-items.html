@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>align-items</title>
+    <link rel="stylesheet" href="css/demo.css">
+    <style>
+        /* align-items៖ តម្រឹមតាម Cross Axis ; Container ខ្ពស់ 110px */
+        .box { display: flex; gap: 8px; height: 110px; }
+        .item:nth-child(2) { font-size: 26px; }   /* ធំជាងគេ ដើម្បីមើល baseline */
+    </style>
+</head>
+<body>
+    <h2>align-items: stretch</h2>
+    <div class="box" style="align-items: stretch;">
+        <div class="item">Aa</div>
+        <div class="item">Big</div>
+        <div class="item">Aa</div>
+    </div>
+
+    <h2>align-items: flex-start</h2>
+    <div class="box" style="align-items: flex-start;">
+        <div class="item">Aa</div>
+        <div class="item">Big</div>
+        <div class="item">Aa</div>
+    </div>
+
+    <h2>align-items: center</h2>
+    <div class="box" style="align-items: center;">
+        <div class="item">Aa</div>
+        <div class="item">Big</div>
+        <div class="item">Aa</div>
+    </div>
+
+    <h2>align-items: flex-end</h2>
+    <div class="box" style="align-items: flex-end;">
+        <div class="item">Aa</div>
+        <div class="item">Big</div>
+        <div class="item">Aa</div>
+    </div>
+
+    <h2>align-items: baseline</h2>
+    <div class="box" style="align-items: baseline;">
+        <div class="item">Aa</div>
+        <div class="item">Big</div>
+        <div class="item">Aa</div>
+    </div>
+</body>
+</html>

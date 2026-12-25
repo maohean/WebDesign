@@ -1,0 +1,15 @@
+/* css/intro.css */
+.flex {
+    display: flex;            /* ធ្វើឱ្យ .box ក្លាយជា Flex Container */
+}
+
+.aligned {
+    gap: 12px;                /* ចន្លោះរវាង Items */
+    justify-content: center;  /* តម្រឹមតាម Main Axis (ផ្តេក) */
+    align-items: center;      /* តម្រឹមតាម Cross Axis (បញ្ឈរ) */
+    height: 120px;
+}
+
+.tall {
+    padding: 30px 16px;
+}
